@@ -1,0 +1,165 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.1",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "bbfbaa077ba1a6e3ecbd2f122538a255",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "af3bcb8c38d546a81c0753d81d2b04fd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"um-pdr-didatico-sobre-chcs-com-aritmetica-linear-de-inteiros-lia\">Um PDR did\u00e1tico sobre CHC's com aritm\u00e9tica linear de inteiros (LIA)</h1>\n<span class=\"paragraph\">Este notebook acompanha o Cap\u00edtulo 4 (2\u00aa parte), sec\u00e7\u00e3o <em>\"Verifica\u00e7\u00e3o da corre\u00e7\u00e3o usando CHC's\"</em>.\nMostra como um sistema de CHC's <strong>lineares</strong> (um predicado no corpo de cada cl\u00e1usula) \u00e9 resolvido\npor um algoritmo do tipo <strong>PDR/IC3</strong>, com os <em>frames</em> \u00e0 vista. \u00c9 uma vers\u00e3o muito simplificada do\nque o <strong>Spacer</strong> (z3) faz.</span>\n<span class=\"paragraph\"><strong>Sistema de CHC's</strong> (abordagem orientada \u00e0s pr\u00e9-condi\u00e7\u00f5es). Para cada ramo <marimo-tex class=\"arithmatex\">||((\\ell,\\ell')||)</marimo-tex> do CFA\njunta-se a transi\u00e7\u00e3o e a guarda numa rela\u00e7\u00e3o\n<marimo-tex class=\"arithmatex\">||(\\tau_{\\ell,\\ell'}(\\mathsf{X},\\mathsf{X}') \\equiv \\mathsf{T}_\\ell(\\mathsf{X},\\mathsf{X}')\\land\\mathsf{sw}_{\\ell,\\ell'}(\\mathsf{X}')||)</marimo-tex>:</span>\n<marimo-tex class=\"arithmatex\">||[\\mathtt{True}\\to P_{\\mathsf{system}}(\\mathsf{X})\\qquad\nP_\\ell(\\mathsf{X})\\land\\tau_{\\ell,\\ell'}(\\mathsf{X},\\mathsf{X}')\\to P_{\\ell'}(\\mathsf{X}')\\qquad\nP_{\\mathsf{error}}(\\mathsf{X})\\to\\mathtt{False}||]</marimo-tex><span class=\"paragraph\">A p\u00f3s-condi\u00e7\u00e3o <marimo-tex class=\"arithmatex\">||(\\varphi||)</marimo-tex> de <code>stop</code> \u00e9 tratada com um ramo <code>stop \u2192 error</code> de guarda <marimo-tex class=\"arithmatex\">||(\\neg\\varphi||)</marimo-tex>.</span>\n<span class=\"paragraph\"><strong>Frames.</strong> Para cada local <marimo-tex class=\"arithmatex\">||(\\ell||)</marimo-tex> mant\u00e9m-se <marimo-tex class=\"arithmatex\">||(F_0(\\ell)\\subseteq F_1(\\ell)\\subseteq\\dots\\subseteq F_N(\\ell)||)</marimo-tex>.\nCada <marimo-tex class=\"arithmatex\">||(F_i(\\ell)||)</marimo-tex> \u00e9 uma conjun\u00e7\u00e3o de <strong>lemas</strong> e sobre-aproxima os estados que chegam a <marimo-tex class=\"arithmatex\">||(\\ell||)</marimo-tex> em\n<marimo-tex class=\"arithmatex\">||(\\le i||)</marimo-tex> passos. <marimo-tex class=\"arithmatex\">||(F_i(\\mathsf{system}) = \\mathtt{True}||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(F_0(\\ell)=\\mathtt{False}||)</marimo-tex> para <marimo-tex class=\"arithmatex\">||(\\ell\\neq\\mathsf{system}||)</marimo-tex>.</span>\n<span class=\"paragraph\"><strong>Ciclo.</strong></span>\n<ol>\n<li><strong>Obriga\u00e7\u00e3o de prova</strong> <marimo-tex class=\"arithmatex\">||((s,\\ell',i)||)</marimo-tex>: o cubo <marimo-tex class=\"arithmatex\">||(s||)</marimo-tex> em <marimo-tex class=\"arithmatex\">||(\\ell'||)</marimo-tex> tem de ser exclu\u00eddo de <marimo-tex class=\"arithmatex\">||(F_i(\\ell')||)</marimo-tex>.\n   Come\u00e7a-se com <marimo-tex class=\"arithmatex\">||((\\mathtt{True},\\mathsf{error},N)||)</marimo-tex>.</li>\n<li><strong>Bloqueio.</strong> Para cada ramo <marimo-tex class=\"arithmatex\">||((\\ell,\\ell')||)</marimo-tex> pergunta-se ao SMT se\n   <marimo-tex class=\"arithmatex\">||(F_{i-1}(\\ell)\\land\\tau_{\\ell,\\ell'}\\land s'||)</marimo-tex> \u00e9 satisfaz\u00edvel.<ul>\n<li><strong>SAT</strong> \u2014 do modelo tira-se um <strong>predecessor</strong>: um cubo em <marimo-tex class=\"arithmatex\">||(\\ell||)</marimo-tex>, nova obriga\u00e7\u00e3o de n\u00edvel <marimo-tex class=\"arithmatex\">||(i-1||)</marimo-tex>.\n Uma obriga\u00e7\u00e3o em <code>system</code> \u00e9 um <strong>contra-exemplo</strong> (o sistema de CHC's n\u00e3o tem modelo).</li>\n<li><strong>UNSAT</strong> em todos os ramos \u2014 aprende-se o lema <marimo-tex class=\"arithmatex\">||(\\neg g||)</marimo-tex> em <marimo-tex class=\"arithmatex\">||(F_i(\\ell')||)</marimo-tex>, com <marimo-tex class=\"arithmatex\">||(g\\supseteq s||)</marimo-tex> <strong>generalizado</strong>.</li>\n</ul>\n</li>\n<li><strong>Propaga\u00e7\u00e3o.</strong> Um lema de <marimo-tex class=\"arithmatex\">||(F_i(\\ell')||)</marimo-tex> passa para <marimo-tex class=\"arithmatex\">||(F_{i+1}(\\ell')||)</marimo-tex> se continuar a valer depois de um passo.\n   Se <marimo-tex class=\"arithmatex\">||(F_i = F_{i+1}||)</marimo-tex> em todos os locais, esse frame \u00e9 um <strong>modelo</strong> das CHC's (um invariante indutivo).</li>\n</ol>\n<span class=\"paragraph\"><strong>O que muda com inteiros.</strong> O espa\u00e7o de estados \u00e9 infinito, por isso:</span>\n<ul>\n<li>o predecessor n\u00e3o pode ser um estado concreto. Usa-se <strong>MBP</strong> (<em>model-based projection</em>):\n  elimina-se <marimo-tex class=\"arithmatex\">||(\\mathsf{X}'||)</marimo-tex> de <marimo-tex class=\"arithmatex\">||(\\tau\\land s'||)</marimo-tex> guiado pelo modelo, o que d\u00e1 um cubo de (des)igualdades\n  lineares que cobre infinitos estados;</li>\n<li>a generaliza\u00e7\u00e3o trabalha sobre desigualdades: cada <marimo-tex class=\"arithmatex\">||(e_1 = e_2||)</marimo-tex> \u00e9 partida em <marimo-tex class=\"arithmatex\">||(e_1\\le e_2||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(e_1\\ge e_2||)</marimo-tex>,\n  e retiram-se os literais desnecess\u00e1rios. (O Spacer usa tamb\u00e9m interpola\u00e7\u00e3o via lemas de Farkas.)</li>\n<li>a <strong>termina\u00e7\u00e3o n\u00e3o \u00e9 garantida</strong>: o resultado pode ser <code>sat</code>, <code>unsat</code> ou <code>unknown</code>.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "d3fa9d5c7b75971d8462f4a33583c6e7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "b229d188e9e319e952fd937f9a7a6154",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "f09c05ee601a6e323790618ad10e69c5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "fce9d43d245ce0cf9e1eb138413df7bf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "b3f0621add02df87044ce3dbbc478926",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"parametros\">Par\u00e2metros</h3></span><marimo-ui-element object-id='Xref-0' random-id='520712bd-9ea5-4b98-c126-ad0b8b5535d8'><marimo-dropdown data-initial-value='[&quot;1. contador (seguro)&quot;]' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eExemplo&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='[&quot;1. contador (seguro)&quot;,&quot;2. contador sem n \u2265 0 (inseguro)&quot;,&quot;3. passo 2 (inseguro, contra-exemplo longo)&quot;,&quot;4. duas velocidades (seguro; precisa de generaliza\u00e7\u00e3o)&quot;,&quot;5. transfer\u00eancia (seguro; este PDR diverge)&quot;]' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element><marimo-ui-element object-id='Xref-1' random-id='ee2dcb25-f061-f5dd-3306-75ae0f6abcfd'><marimo-checkbox data-initial-value='true' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003epredecessores por MBP (desligado: um estado concreto)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-disabled='false'></marimo-checkbox></marimo-ui-element><marimo-ui-element object-id='Xref-2' random-id='c7da558d-6bd8-9241-9912-d3efc90ac11e'><marimo-checkbox data-initial-value='true' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003egeneralizar os lemas (retirar literais)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-disabled='false'></marimo-checkbox></marimo-ui-element><marimo-ui-element object-id='Xref-3' random-id='854f62d2-542a-e225-325c-3b847a7ed2ab'><marimo-slider data-initial-value='10' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003en\u00famero m\u00e1ximo de frames N&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='2' data-stop='14' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "556bf999a8c818346d76934bcf6fe1d7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Programa:</strong> <code>assume n \u2265 0; x := 0; while x &lt; n: x := x+1; assert x = n</code></span>\n<span class=\"paragraph\"><strong>Ramos e rela\u00e7\u00f5es <marimo-tex class=\"arithmatex\">||(\\tau_{\\ell,\\ell'}||)</marimo-tex>:</strong></span>\n<div class=\"language-teratermmacro codehilite\"><pre><span></span><code><span class=\"nv\">system</span><span class=\"w\"> </span>\u2192<span class=\"w\"> </span><span class=\"k\">do</span><span class=\"w\">     </span><span class=\"nv\">And</span><span class=\"ss\">(</span><span class=\"nv\">x</span><span class=\"s1\">' == 0, n'</span><span class=\"w\"> </span><span class=\"o\">&gt;=</span><span class=\"w\"> </span><span class=\"mi\">0</span><span class=\"ss\">)</span>\n<span class=\"w\">    </span><span class=\"k\">do</span><span class=\"w\"> </span>\u2192<span class=\"w\"> </span><span class=\"k\">do</span><span class=\"w\">     </span><span class=\"nv\">And</span><span class=\"ss\">(</span><span class=\"nv\">x</span><span class=\"w\"> </span><span class=\"o\">&lt;</span><span class=\"w\"> </span><span class=\"nv\">n</span>,<span class=\"w\"> </span><span class=\"nv\">x</span><span class=\"s1\">' == x + 1, n'</span><span class=\"w\"> </span><span class=\"o\">==</span><span class=\"w\"> </span><span class=\"nv\">n</span><span class=\"ss\">)</span>\n<span class=\"w\">    </span><span class=\"k\">do</span><span class=\"w\"> </span>\u2192<span class=\"w\"> </span><span class=\"nv\">stop</span><span class=\"w\">   </span><span class=\"nv\">And</span><span class=\"ss\">(</span><span class=\"nv\">x</span><span class=\"w\"> </span><span class=\"o\">&gt;=</span><span class=\"w\"> </span><span class=\"nv\">n</span>,<span class=\"w\"> </span><span class=\"nv\">x</span><span class=\"s1\">' == x, n'</span><span class=\"w\"> </span><span class=\"o\">==</span><span class=\"w\"> </span><span class=\"nv\">n</span><span class=\"ss\">)</span>\n<span class=\"w\">  </span><span class=\"nv\">stop</span><span class=\"w\"> </span>\u2192<span class=\"w\"> </span><span class=\"nv\">error</span><span class=\"w\">  </span><span class=\"nv\">And</span><span class=\"ss\">(</span><span class=\"nv\">x</span><span class=\"w\"> </span><span class=\"o\">!=</span><span class=\"w\"> </span><span class=\"nv\">n</span>,<span class=\"w\"> </span><span class=\"nv\">x</span><span class=\"s1\">' == x, n'</span><span class=\"w\"> </span><span class=\"o\">==</span><span class=\"w\"> </span><span class=\"nv\">n</span><span class=\"ss\">)</span>\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "22825fc7e47baba3f343c89efc2e98c0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "c8339178ec2c24f0352a21ff3dd1d893",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"resultado-sat\">Resultado: <strong>sat</strong></h2>\n<span class=\"paragraph\">N = 3, 9 obriga\u00e7\u00f5es tratadas, 0.14 s. O Spacer d\u00e1 <strong>sat</strong> para o mesmo sistema.</span>\n<span class=\"paragraph\">Existe modelo: o CFA \u00e9 <strong>seguro</strong>. Interpreta\u00e7\u00e3o dos predicados (o \u00faltimo frame):</span>\n<div class=\"language-scdoc codehilite\"><pre><span></span><code>P_system(X) \u2261 True\nP_stop(X) \u2261 x == n\nP_do(X) \u2261 Not(And(x &gt;= n, Not(n == x)))\nP_error(X) \u2261 False\n</code></pre></div>\n<span class=\"paragraph\">Verifica\u00e7\u00e3o independente de que \u00e9 um modelo das CHC's: <strong>True</strong>.</span></span></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "f74da0205c0887815a785da5b599071c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-accordion data-labels='[&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eRegisto do algoritmo (13 linhas)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;,&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eLemas no fim (4). F_i(\u2113) \u00e9 a conjun\u00e7\u00e3o dos lemas de \u2113 com n\u00edvel \u2265 i&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;]' data-multiple='false' data-expanded='[]'><div><marimo-ui-element object-id='Kclp-0' random-id='b28ba41b-3096-9676-32dc-ebbbfdb0a1e3'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;N&#92;&quot;:1,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;novo frame&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;N = 1&#92;&quot;},{&#92;&quot;N&#92;&quot;:1,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;lema em F_1&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;error&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;False&#92;&quot;},{&#92;&quot;N&#92;&quot;:2,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;novo frame&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;N = 2&#92;&quot;},{&#92;&quot;N&#92;&quot;:2,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;obriga\u00e7\u00e3o de n\u00edvel 1&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;stop&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;Not(x == n)&#92;&quot;},{&#92;&quot;N&#92;&quot;:2,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;lema em F_1&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;stop&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;False&#92;&quot;},{&#92;&quot;N&#92;&quot;:2,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;lema em F_2&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;error&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;False&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;novo frame&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;N = 3&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;obriga\u00e7\u00e3o de n\u00edvel 2&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;stop&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;Not(x == n)&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;obriga\u00e7\u00e3o de n\u00edvel 1&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;do&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;And(x &#92;u003e= n, Not(n == x))&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;lema em F_3&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;do&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;Not(And(x &#92;u003e= n, Not(n == x)))&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;lema em F_3&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;stop&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;x == n&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;lema em F_3&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;error&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;False&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;ponto fixo&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;F_2 = F_3&#92;&quot;}]&quot;' data-total-rows='13' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='25' data-show-filters='false' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div><div><marimo-ui-element object-id='Kclp-1' random-id='2450dca5-3105-9897-ee36-3617b2fc28c9'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;local&#92;&quot;:&#92;&quot;stop&#92;&quot;,&#92;&quot;n\u00edvel&#92;&quot;:1,&#92;&quot;lema&#92;&quot;:&#92;&quot;False&#92;&quot;},{&#92;&quot;local&#92;&quot;:&#92;&quot;stop&#92;&quot;,&#92;&quot;n\u00edvel&#92;&quot;:3,&#92;&quot;lema&#92;&quot;:&#92;&quot;x == n&#92;&quot;},{&#92;&quot;local&#92;&quot;:&#92;&quot;do&#92;&quot;,&#92;&quot;n\u00edvel&#92;&quot;:3,&#92;&quot;lema&#92;&quot;:&#92;&quot;Not(And(x &#92;u003e= n, Not(n == x)))&#92;&quot;},{&#92;&quot;local&#92;&quot;:&#92;&quot;error&#92;&quot;,&#92;&quot;n\u00edvel&#92;&quot;:3,&#92;&quot;lema&#92;&quot;:&#92;&quot;False&#92;&quot;}]&quot;' data-total-rows='4' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='25' data-show-filters='false' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div></marimo-accordion>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "54f409797468bde9cedba0965d518d5d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"o-que-observar\">O que observar</h2>\n<table>\n<thead>\n<tr>\n<th>exemplo</th>\n<th>MBP + generaliza\u00e7\u00e3o</th>\n<th>sem MBP</th>\n<th>sem generaliza\u00e7\u00e3o</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1. contador</td>\n<td><strong>sat</strong> (N = 3)</td>\n<td>unknown</td>\n<td>sat</td>\n</tr>\n<tr>\n<td>2. contador sem <code>n \u2265 0</code></td>\n<td><strong>unsat</strong>: <code>n &lt; 0</code> chega a <code>stop</code> com <code>x = 0 \u2260 n</code></td>\n<td>unknown</td>\n<td>unsat</td>\n</tr>\n<tr>\n<td>3. passo 2</td>\n<td><strong>unsat</strong> (N = 6): <code>x = 0, 2, 4, 6</code></td>\n<td>unknown</td>\n<td>unsat</td>\n</tr>\n<tr>\n<td>4. duas velocidades</td>\n<td><strong>sat</strong>: <code>P_do \u2261 x \u2264 y</code></td>\n<td>unknown</td>\n<td>unknown</td>\n</tr>\n<tr>\n<td>5. transfer\u00eancia</td>\n<td><strong>unknown</strong> (o Spacer d\u00e1 sat)</td>\n<td>unknown</td>\n<td>unknown</td>\n</tr>\n</tbody>\n</table>\n<ol>\n<li><strong>Sem MBP nada converge</strong>, nem os exemplos inseguros. Cada obriga\u00e7\u00e3o \u00e9 um \u00fanico estado\n   (<code>x = 2 \u2227 n = 3</code>), e em cada frame <code>stop</code> tem infinitos estados maus a um passo de <code>error</code>.\n   O algoritmo bloqueia-os um a um at\u00e9 esgotar o or\u00e7amento de obriga\u00e7\u00f5es.</li>\n<li><strong>Generaliza\u00e7\u00e3o (exemplo 4).</strong> O cubo a bloquear em <code>do</code> \u00e9 <code>x &gt; y \u2227 x \u2265 100</code>. Retirando\n   <code>x \u2265 100</code> fica o lema <code>x \u2264 y</code>, que \u00e9 indutivo. Sem generaliza\u00e7\u00e3o, o algoritmo aprende\n   <code>\u00ac(x &gt; y \u2227 x \u2265 100)</code>, depois <code>\u00ac(x &gt; y + 1 \u2227 x = 99)</code>, \u2026 e recua uma itera\u00e7\u00e3o do ciclo\n   por frame: teria de percorrer as 100 itera\u00e7\u00f5es.</li>\n<li><strong>Diverg\u00eancia (exemplo 5).</strong> O invariante \u00e9 <code>x + y = n \u2227 y \u2265 0</code>. Este PDR aprende\n   <code>\u00ac(y = 0 \u2227 x \u2260 n)</code>, <code>\u00ac(y = 1 \u2227 x \u2260 n \u2212 1)</code>, <code>\u00ac(y = 2 \u2227 x \u2260 n \u2212 2)</code>, \u2026 sem nunca chegar \u00e0\n   igualdade. Retirar literais n\u00e3o chega para <em>inventar</em> <code>x + y = n</code>. O Spacer consegue\n   porque generaliza com interpola\u00e7\u00e3o (lemas de Farkas) e com heur\u00edsticas globais sobre\n   conjuntos de lemas.</li>\n<li><strong>N\u00e3o-linearidade.</strong> O MBP s\u00f3 existe para aritm\u00e9tica linear. \u00c9 por isso que o exemplo da\n   multiplica\u00e7\u00e3o, com o invariante <code>z + x\u00b7y = a\u00b7b</code>, s\u00f3 foi resolvido com <em>bit-vectors</em>\n   (ver <code>chc_multiplicacao.py</code>).</li>\n</ol>\n<h2 id=\"simplificacoes-em-relacao-ao-spacer\">Simplifica\u00e7\u00f5es em rela\u00e7\u00e3o ao Spacer</h2>\n<ul>\n<li>S\u00f3 CHC's lineares (um predicado no corpo). O Spacer trata as n\u00e3o-lineares (chamadas de\n  procedimentos) com sub- e sobre-aproxima\u00e7\u00f5es em simult\u00e2neo.</li>\n<li>N\u00e3o se usa indu\u00e7\u00e3o relativa (<marimo-tex class=\"arithmatex\">||(\\neg s||)</marimo-tex> como hip\u00f3tese no frame anterior), nem interpola\u00e7\u00e3o.</li>\n<li>As obriga\u00e7\u00f5es s\u00e3o tratadas por uma pilha, sem fila de prioridade nem reutiliza\u00e7\u00e3o.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
