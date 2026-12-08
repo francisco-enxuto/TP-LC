@@ -9,7 +9,7 @@
 
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.25.2"
 app = marimo.App(width="full")
 
 with app.setup:
@@ -224,7 +224,7 @@ def anel_para_cfa(S, CFA):
     Xp = {v: Int(v + "'") for v in S.vars}
     cur = {v: X[v] == 1 for v in S.vars}
     nxt = {v: Xp[v] == 1 for v in S.vars}
-    dom   = And([Or(Xp[v] == 0, Xp[v] == 1) for v in S.vars])   # X' ∈ {0,1}
+    dom   = And([Or(Xp[v] == 0, Xp[v] == 1) for v in S.vars]) 
     mesmo = And([Xp[v] == X[v] for v in S.vars])
     ramos = {
         ("system", "do"): And(S.init(nxt), dom),
@@ -249,11 +249,11 @@ def _(CFA, PDR):
         for reg in (False, True):
             S = Anel(2, regenera=reg)
             res, inv = PDR(anel_para_cfa(S, CFA), max_N=15, max_passos=2000).resolve()
-            if res == "sat":                      # seguro: inv é um dicionário de invariantes
+            if res == "sat":                      # seguro
                 X = {v: Int(v) for v in S.vars}
                 f = lambda s: substitute(inv["do"], *[(X[v], If(s[v], 1, 0)) for v in S.vars])
                 print(reg, res, e_invariante(S, f))
-            else:                                 # unsat: inseguro, inv é o caminho até ao erro
+            else:                                 # unsat
                 print(reg, res, inv)
         return 
 
@@ -296,27 +296,10 @@ def e_invariante(S, inv):
     return True
 
 
-@app.cell
-def _():
-    anel = Anel(3, regenera=False)
-    e_invariante(anel, lambda s: Not(anel.erro(s)))
-
-    mao = lambda s: And(Sum([If(s[f't{i}'], 1, 0) for i in range(anel.N)]) == 1,
-                        *[Implies(s[f'c{i}'], s[f't{i}']) for i in range(anel.N)],
-                        Not(anel.erro(s)))
-
-    e_invariante(anel, mao)
-    return
-
-
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
     ### Interpolantes e invariantes
-
-    Usamos o código do professor (`cap4_1_interpolantes_invariantes.py`): o interpolante é calculado com
-    `itp_spacer`, que reduz o problema a CHCs e chama o Spacer, e já elimina os quantificadores do resultado
-    (táticas `qe2`/`qe`). Usamos também o `unsat` desse notebook, que levanta erro se o solver responder `unknown`.
     """)
     return
 
@@ -341,25 +324,6 @@ async def _(itp_app):
 def _():
     mo.md(r"""
     ### itp_mc
-
-    Implementação do algoritmo da 1ª parte do Capítulo 4:
-
-    1. $R_0 = \mathsf{I}(X_0)$, $U_0 = \mathsf{E}(Y_0)$.
-    2. Se $Q_{n,m} = R_n \land (X_n = Y_m) \land U_m$ é satisfazível, o sistema é **inseguro**.
-    3. Senão calcula-se o interpolante $C$ de $(R_n \land X_n = Y_m,\; U_m)$; só depende de $Y_m$.
-    4. Se $C \land \mathsf{T} \land \neg C'$ é unsat, $C$ é invariante e o sistema é **seguro**.
-    5. Senão, rotina do majorante: $S \gets C$; enquanto $S(X_n)\land\mathsf{T}(X_n,Y_m)\land U_m$ for unsat,
-       calcula-se o interpolante $C^\ast$; se $C^\ast \to S$, $S$ é invariante; senão $S \gets S \lor C^\ast$.
-    6. Senão incrementa-se $n$ ou $m$, alternadamente.
-
-    **Escolha nossa: $R_n$ e $U_m$ com a transição reflexiva** $\mathsf{T} \lor (X = X')$. Assim $R_n$ descreve os estados
-    alcançáveis em **até** $n$ passos (não exatamente $n$) e $U_m$ os que chegam ao erro em até $m$ passos. Isto não muda o
-    conjunto de estados alcançáveis, mas garante $\mathsf{I} \to C$ (porque $\mathsf{I} \subseteq R_n$) e
-    $C \land \mathsf{E}$ unsat (porque $\mathsf{E} \subseteq U_m$). Sem isto, o interpolante só contém os estados a
-    exatamente $n$ passos e podia falhar o primeiro teste de `e_invariante`. Os testes de invariância (passos 4 e 5) usam a
-    transição $\mathsf{T}$ original.
-
-    Os limites são `max_iter` pares $(n,m)$ e `max_maj` iterações do majorante.
     """)
     return
 
@@ -374,7 +338,6 @@ def _(e_unsat, itp_spacer):
         para = lambda f, de, em: substitute(f, *[(de[v], em[v]) for v in S.vars])
 
         def seguro(Inv, n, m, it):
-            # devolve o invariante como função de um estado, tal como e_invariante espera
             return {"res": "safe", "n": n, "m": m, "iter": it,
                     "inv": lambda s, Inv=Inv, Xn=X(n): para(Inv, Xn, s), "formula": Inv}
 
@@ -382,24 +345,24 @@ def _(e_unsat, itp_spacer):
         Rn, Um = S.init(X(0)), S.erro(Y(0))
         for it in range(1, max_iter + 1):
             A = And(Rn, iguais(X(n), Y(m)))
-            if not e_unsat(A, Um):                                   # passo 2
+            if not e_unsat(A, Um):
                 return {"res": "unsafe", "n": n, "m": m, "iter": it, "inv": None}
-            C = para(itp_spacer(A, Um), Y(m), X(n))                  # passo 3: C(X_n)
+            C = para(itp_spacer(A, Um), Y(m), X(n))
             if e_unsat(C, S.trans(X(n), X(n + 1)), Not(para(C, X(n), X(n + 1)))):
-                return seguro(C, n, m, it)                           # passo 4
-            Sup = C                                                  # passo 5: majorante
+                return seguro(C, n, m, it)
+            Sup = C
             for _ in range(max_maj):
                 A5 = And(Sup, S.trans(X(n), Y(m)))
                 if not e_unsat(A5, Um):
                     break
                 try:
                     Cs = para(itp_spacer(A5, Um), Y(m), X(n))
-                except (RuntimeError, z3.Z3Exception):          # Spacer/qe sem resposta: o majorante falha
+                except (RuntimeError, z3.Z3Exception):
                     break
                 if e_unsat(Cs, Not(Sup)):
                     return seguro(Sup, n, m, it)
                 Sup = z3.simplify(Or(Sup, Cs))
-            if it % 2:                                               # passo 6: alterna n e m
+            if it % 2:
                 Rn = And(Rn, T_refl(X(n), X(n + 1)))
                 n += 1
             else:
@@ -428,14 +391,6 @@ def _(itp_mc):
 def _():
     mo.md(r"""
     ## Alínea 4
-
-    Com a regra **regenerar**, um processo à espera e sem testemunho cria um testemunho novo. Passam a poder existir dois
-    testemunhos e, portanto, dois processos na secção crítica.
-
-    `bmc(S, K)` testa $k = 0, 1, \dots, K$ por ordem crescente; o primeiro $k$ satisfazível dá o traço mais curto.
-    Para saber que regra e que processo se moveram em cada passo, `regra` compara dois estados consecutivos.
-    `valida_traco` confirma, sem usar o solver, que o traço começa em $\mathsf{I}$, que cada passo satisfaz
-    $\mathsf{T}$ e que acaba em $\mathsf{E}$: substitui as variáveis pelos valores concretos e simplifica.
     """)
     return
 
@@ -454,7 +409,6 @@ def bmc(S, K):
 
 @app.function
 def regra(a, b, N):
-    """Que regra e que processo levam do estado a ao estado b."""
     for i in range(N):
         w, c, t = f"w{i}", f"c{i}", f"t{i}"
         if not a[w] and b[w]:
@@ -504,40 +458,7 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
-    Os dois algoritmos da alínea 3 também detetam a insegurança: o PDR responde `unsat` (as CHCs não têm modelo, ou seja,
-    `error` é alcançável) e o `itp_mc` responde `unsafe`. Isto é confirmado na tabela da alínea 5, para todos os $N$.
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
     ## Alínea 5
-
-    Para cada $N$ e cada variante corremos o PDR (`pdr_lia.py`), o `itp_mc` e o Spacer (a função `spacer` do
-    `pdr_lia.py`, sobre o mesmo CFA). Registamos:
-
-    - **resultado**: `safe` ou `unsafe` (no PDR e no Spacer, `sat` quer dizer seguro);
-    - **tempo** em segundos;
-    - **iterações**: frames do PDR, pares $(n,m)$ do `itp_mc`; o Spacer não as expõe;
-    - **invariante**: número de lemas do PDR, número de cláusulas em CNF para o `itp_mc` e o Spacer.
-
-    Como referência independente usamos uma **pesquisa em largura** em Python puro, sem Z3, sobre todos os estados
-    alcançáveis. Os `assert` no fim confirmam que os três algoritmos concordam com a BFS e entre si, e que todos os
-    invariantes passam em `e_invariante`.
-
-    **Limite.** A tabela corre para $N = 2, 3$ (cerca de 30 s). Com $N = 4$ todos os algoritmos continuam a acertar e
-    todos os invariantes passam em `e_invariante`, mas a execução demora cerca de 18 minutos:
-
-    | N = 4 | PDR | itp_mc | Spacer |
-    |---|---|---|---|
-    | segura | 197 s, 8 frames, 486 lemas | 455 s, 12 pares (6,5) | 1,4 s |
-    | regenera | 392 s | 12 s, (3,2) | 1,8 s |
-
-    O Spacer escala muito melhor: é um PDR completo, com generalização por interpolação. O PDR didático só
-    generaliza retirando literais, e o `itp_mc` paga a eliminação de quantificadores dos interpolantes, que crescem
-    com $N$. Por isso paramos em $N = 3$; basta mudar `NS` para incluir 4.
     """)
     return
 
@@ -597,7 +518,7 @@ def _(CFA, PDR, itp_mc, spacer):
     import time, io, contextlib
 
     def verifica(S, inv):
-        with contextlib.redirect_stdout(io.StringIO()):      # e_invariante imprime; aqui só queremos o valor
+        with contextlib.redirect_stdout(io.StringIO()):
             return e_invariante(S, inv)
 
     def corre(N, reg):
@@ -627,7 +548,6 @@ def _(CFA, PDR, itp_mc, spacer):
                        n_clausulas(w["do"]) if res == "sat" else "", ok))
         return linhas
 
-    # N = 4 também funciona, mas demora cerca de 18 minutos (ver o texto acima); por isso paramos em N = 3
     NS = (2, 3)
     resultados = []
     for _N in NS:
@@ -655,7 +575,6 @@ def _(resultados):
 
 @app.cell
 def _(NS, resultados):
-    # testes automáticos pedidos no enunciado
     for _r in resultados:
         assert _r["resultado"] == _r["bfs"], f"{_r['algoritmo']} discorda da BFS: {_r}"
         assert _r["e_invariante"] is not False, f"invariante inválido: {_r}"
@@ -664,6 +583,26 @@ def _(NS, resultados):
             assert len({_r["resultado"] for _r in resultados if _r["N"] == _N and _r["variante"] == _v}) == 1
     mo.md("**Todos os testes passaram**: os três algoritmos concordam com a BFS e entre si, "
           "e todos os invariantes passam em `e_invariante`.")
+    return
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ## Bónus
+    ### Invariante à mão
+    """)
+    return
+
+
+@app.cell
+def _():
+    anel = Anel(3, regenera=False)
+    mao = lambda s: And(Sum([If(s[f't{i}'], 1, 0) for i in range(anel.N)]) == 1,
+                        *[Implies(s[f'c{i}'], s[f't{i}']) for i in range(anel.N)],
+                        Not(anel.erro(s)))
+
+    e_invariante(anel, mao)
     return
 
 

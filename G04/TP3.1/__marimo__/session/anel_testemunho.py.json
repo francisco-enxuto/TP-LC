@@ -1,7 +1,7 @@
 {
   "version": "1",
   "metadata": {
-    "marimo_version": "0.25.1",
+    "marimo_version": "0.25.2",
     "script_metadata_hash": "03d27c1231abb0b0eacd5814b2af1fa6"
   },
   "cells": [
@@ -157,7 +157,7 @@
     },
     {
       "id": "Kclp",
-      "code_hash": "51a56b511d584cdcaabb5cd3293d108e",
+      "code_hash": "0d59d1cf42754de88447a324f97098f0",
       "outputs": [
         {
           "type": "data",
@@ -183,7 +183,7 @@
     },
     {
       "id": "Hstk",
-      "code_hash": "36e501b12b3e926211b843e0651c57f9",
+      "code_hash": "9f488ce051eab2649fc57c0ff74d9a34",
       "outputs": [
         {
           "type": "data",
@@ -228,40 +228,20 @@
       "console": []
     },
     {
-      "id": "ZHCJ",
-      "code_hash": "73065866020bcd6115c1c6efc3ff2d05",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/html": "<pre class='text-xs'>True</pre>"
-          }
-        }
-      ],
-      "console": [
-        {
-          "type": "stream",
-          "name": "stdout",
-          "text": "N\u00e3o \u00e9 invariante.\nFalha no teste 2.\n\u00c9 invariante.\n",
-          "mimetype": "text/plain"
-        }
-      ]
-    },
-    {
       "id": "ROlb",
-      "code_hash": "ff653574ae490e063c6c8f59dd7ec4a1",
+      "code_hash": "3be94f43764d6516d0abe676004ac709",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"interpolantes-e-invariantes\">Interpolantes e invariantes</h3>\n<span class=\"paragraph\">Usamos o c\u00f3digo do professor (<code>cap4_1_interpolantes_invariantes.py</code>): o interpolante \u00e9 calculado com\n<code>itp_spacer</code>, que reduz o problema a CHCs e chama o Spacer, e j\u00e1 elimina os quantificadores do resultado\n(t\u00e1ticas <code>qe2</code>/<code>qe</code>). Usamos tamb\u00e9m o <code>unsat</code> desse notebook, que levanta erro se o solver responder <code>unknown</code>.</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"interpolantes-e-invariantes\">Interpolantes e invariantes</h3></span>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "GMor",
+      "id": "qnkX",
       "code_hash": "d76d75b696a43c547977be8bf7ad2cf5",
       "outputs": [
         {
@@ -274,7 +254,7 @@
       "console": []
     },
     {
-      "id": "qnkX",
+      "id": "TqIu",
       "code_hash": "a95eb85157f30c377401fcee08970513",
       "outputs": [
         {
@@ -287,21 +267,21 @@
       "console": []
     },
     {
-      "id": "TqIu",
-      "code_hash": "8b2a194b7717bc277e38cb6353d09d33",
+      "id": "Vxnm",
+      "code_hash": "d0342b762c601d93c6708f55c3dbcdc6",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"itp_mc\">itp_mc</h3>\n<span class=\"paragraph\">Implementa\u00e7\u00e3o do algoritmo da 1\u00aa parte do Cap\u00edtulo 4:</span>\n<ol>\n<li><marimo-tex class=\"arithmatex\">||(R_0 = \\mathsf{I}(X_0)||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(U_0 = \\mathsf{E}(Y_0)||)</marimo-tex>.</li>\n<li>Se <marimo-tex class=\"arithmatex\">||(Q_{n,m} = R_n \\land (X_n = Y_m) \\land U_m||)</marimo-tex> \u00e9 satisfaz\u00edvel, o sistema \u00e9 <strong>inseguro</strong>.</li>\n<li>Sen\u00e3o calcula-se o interpolante <marimo-tex class=\"arithmatex\">||(C||)</marimo-tex> de <marimo-tex class=\"arithmatex\">||((R_n \\land X_n = Y_m,\\; U_m)||)</marimo-tex>; s\u00f3 depende de <marimo-tex class=\"arithmatex\">||(Y_m||)</marimo-tex>.</li>\n<li>Se <marimo-tex class=\"arithmatex\">||(C \\land \\mathsf{T} \\land \\neg C'||)</marimo-tex> \u00e9 unsat, <marimo-tex class=\"arithmatex\">||(C||)</marimo-tex> \u00e9 invariante e o sistema \u00e9 <strong>seguro</strong>.</li>\n<li>Sen\u00e3o, rotina do majorante: <marimo-tex class=\"arithmatex\">||(S \\gets C||)</marimo-tex>; enquanto <marimo-tex class=\"arithmatex\">||(S(X_n)\\land\\mathsf{T}(X_n,Y_m)\\land U_m||)</marimo-tex> for unsat,\n   calcula-se o interpolante <marimo-tex class=\"arithmatex\">||(C^\\ast||)</marimo-tex>; se <marimo-tex class=\"arithmatex\">||(C^\\ast \\to S||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(S||)</marimo-tex> \u00e9 invariante; sen\u00e3o <marimo-tex class=\"arithmatex\">||(S \\gets S \\lor C^\\ast||)</marimo-tex>.</li>\n<li>Sen\u00e3o incrementa-se <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex> ou <marimo-tex class=\"arithmatex\">||(m||)</marimo-tex>, alternadamente.</li>\n</ol>\n<span class=\"paragraph\"><strong>Escolha nossa: <marimo-tex class=\"arithmatex\">||(R_n||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(U_m||)</marimo-tex> com a transi\u00e7\u00e3o reflexiva</strong> <marimo-tex class=\"arithmatex\">||(\\mathsf{T} \\lor (X = X')||)</marimo-tex>. Assim <marimo-tex class=\"arithmatex\">||(R_n||)</marimo-tex> descreve os estados\nalcan\u00e7\u00e1veis em <strong>at\u00e9</strong> <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex> passos (n\u00e3o exatamente <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex>) e <marimo-tex class=\"arithmatex\">||(U_m||)</marimo-tex> os que chegam ao erro em at\u00e9 <marimo-tex class=\"arithmatex\">||(m||)</marimo-tex> passos. Isto n\u00e3o muda o\nconjunto de estados alcan\u00e7\u00e1veis, mas garante <marimo-tex class=\"arithmatex\">||(\\mathsf{I} \\to C||)</marimo-tex> (porque <marimo-tex class=\"arithmatex\">||(\\mathsf{I} \\subseteq R_n||)</marimo-tex>) e\n<marimo-tex class=\"arithmatex\">||(C \\land \\mathsf{E}||)</marimo-tex> unsat (porque <marimo-tex class=\"arithmatex\">||(\\mathsf{E} \\subseteq U_m||)</marimo-tex>). Sem isto, o interpolante s\u00f3 cont\u00e9m os estados a\nexatamente <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex> passos e podia falhar o primeiro teste de <code>e_invariante</code>. Os testes de invari\u00e2ncia (passos 4 e 5) usam a\ntransi\u00e7\u00e3o <marimo-tex class=\"arithmatex\">||(\\mathsf{T}||)</marimo-tex> original.</span>\n<span class=\"paragraph\">Os limites s\u00e3o <code>max_iter</code> pares <marimo-tex class=\"arithmatex\">||((n,m)||)</marimo-tex> e <code>max_maj</code> itera\u00e7\u00f5es do majorante.</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"itp_mc\">itp_mc</h3></span>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "Vxnm",
-      "code_hash": "6452a847173fc1c79b2739eb0e3c00b9",
+      "id": "DnEU",
+      "code_hash": "167a65497c907284ff6088ddb183d7b5",
       "outputs": [
         {
           "type": "data",
@@ -313,7 +293,7 @@
       "console": []
     },
     {
-      "id": "DnEU",
+      "id": "ulZA",
       "code_hash": "ef7fa2c710ed3f9bc5ac9a0fa111a23c",
       "outputs": [
         {
@@ -327,26 +307,26 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "regenera=False: safe em (n,m) = (1,1), 3 itera\u00e7\u00f5es\n  invariante com 728 cl\u00e1usulas em CNF\n\u00c9 invariante.\nregenera=True: unsafe em (n,m) = (3,2), 6 itera\u00e7\u00f5es\n",
+          "text": "regenera=False: safe em (n,m) = (1,1), 3 itera\u00e7\u00f5es\n  invariante com 725 cl\u00e1usulas em CNF\n\u00c9 invariante.\nregenera=True: unsafe em (n,m) = (3,2), 6 itera\u00e7\u00f5es\n",
           "mimetype": "text/plain"
         }
       ]
     },
     {
-      "id": "ulZA",
-      "code_hash": "cfee1b43d44f9122f389385d02313f15",
+      "id": "ecfG",
+      "code_hash": "cbd8159985b82d909e453d7bc1f824db",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"alinea-4\">Al\u00ednea 4</h2>\n<span class=\"paragraph\">Com a regra <strong>regenerar</strong>, um processo \u00e0 espera e sem testemunho cria um testemunho novo. Passam a poder existir dois\ntestemunhos e, portanto, dois processos na sec\u00e7\u00e3o cr\u00edtica.</span>\n<span class=\"paragraph\"><code>bmc(S, K)</code> testa <marimo-tex class=\"arithmatex\">||(k = 0, 1, \\dots, K||)</marimo-tex> por ordem crescente; o primeiro <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex> satisfaz\u00edvel d\u00e1 o tra\u00e7o mais curto.\nPara saber que regra e que processo se moveram em cada passo, <code>regra</code> compara dois estados consecutivos.\n<code>valida_traco</code> confirma, sem usar o solver, que o tra\u00e7o come\u00e7a em <marimo-tex class=\"arithmatex\">||(\\mathsf{I}||)</marimo-tex>, que cada passo satisfaz\n<marimo-tex class=\"arithmatex\">||(\\mathsf{T}||)</marimo-tex> e que acaba em <marimo-tex class=\"arithmatex\">||(\\mathsf{E}||)</marimo-tex>: substitui as vari\u00e1veis pelos valores concretos e simplifica.</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"alinea-4\">Al\u00ednea 4</h2></span>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "ecfG",
+      "id": "Pvdt",
       "code_hash": "c387369d01ef2bad1406855b1974719f",
       "outputs": [
         {
@@ -359,21 +339,8 @@
       "console": []
     },
     {
-      "id": "Pvdt",
-      "code_hash": "e9a5c6643325bf5da44eb3aaf281303b",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
-      "console": []
-    },
-    {
       "id": "ZBYS",
-      "code_hash": "ae6101f02d698e68708418d8303bb2d2",
+      "code_hash": "3641d48d6ae604ab73c8015a3a1b9243",
       "outputs": [
         {
           "type": "data",
@@ -386,7 +353,7 @@
     },
     {
       "id": "aLJB",
-      "code_hash": "ac90b1dffbcf42a533cb4afcf4ee8932",
+      "code_hash": "ae6101f02d698e68708418d8303bb2d2",
       "outputs": [
         {
           "type": "data",
@@ -399,12 +366,12 @@
     },
     {
       "id": "nHfw",
-      "code_hash": "f810ad290ce54be968a28d3ac1d3e5d4",
+      "code_hash": "ac90b1dffbcf42a533cb4afcf4ee8932",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tra\u00e7o de erro mais curto (N = 2, com regenera\u00e7\u00e3o): 5 passos.</strong> Validado: True</span>\n<table>\n<thead>\n<tr>\n<th>passo</th>\n<th>regra</th>\n<th>processo</th>\n<th>vari\u00e1veis verdadeiras</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0</td>\n<td>in\u00edcio</td>\n<td></td>\n<td>t0</td>\n</tr>\n<tr>\n<td>1</td>\n<td>pedir</td>\n<td>1</td>\n<td>w1, t0</td>\n</tr>\n<tr>\n<td>2</td>\n<td>regenerar</td>\n<td>1</td>\n<td>w1, t0, t1</td>\n</tr>\n<tr>\n<td>3</td>\n<td>entrar</td>\n<td>1</td>\n<td>c1, t0, t1</td>\n</tr>\n<tr>\n<td>4</td>\n<td>pedir</td>\n<td>0</td>\n<td>w0, c1, t0, t1</td>\n</tr>\n<tr>\n<td>5</td>\n<td>entrar</td>\n<td>0</td>\n<td>c0, c1, t0, t1</td>\n</tr>\n</tbody>\n</table></span>"
+            "text/plain": ""
           }
         }
       ],
@@ -412,25 +379,12 @@
     },
     {
       "id": "xXTn",
-      "code_hash": "e678169f6766d181998a9509c628aef9",
+      "code_hash": "f810ad290ce54be968a28d3ac1d3e5d4",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Os dois algoritmos da al\u00ednea 3 tamb\u00e9m detetam a inseguran\u00e7a: o PDR responde <code>unsat</code> (as CHCs n\u00e3o t\u00eam modelo, ou seja,\n<code>error</code> \u00e9 alcan\u00e7\u00e1vel) e o <code>itp_mc</code> responde <code>unsafe</code>. Isto \u00e9 confirmado na tabela da al\u00ednea 5, para todos os <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex>.</span></span>"
-          }
-        }
-      ],
-      "console": []
-    },
-    {
-      "id": "AjVT",
-      "code_hash": "720239846526f40f3ac2b90c5cffce33",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"alinea-5\">Al\u00ednea 5</h2>\n<span class=\"paragraph\">Para cada <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> e cada variante corremos o PDR (<code>pdr_lia.py</code>), o <code>itp_mc</code> e o Spacer (a fun\u00e7\u00e3o <code>spacer</code> do\n<code>pdr_lia.py</code>, sobre o mesmo CFA). Registamos:</span>\n<ul>\n<li><strong>resultado</strong>: <code>safe</code> ou <code>unsafe</code> (no PDR e no Spacer, <code>sat</code> quer dizer seguro);</li>\n<li><strong>tempo</strong> em segundos;</li>\n<li><strong>itera\u00e7\u00f5es</strong>: frames do PDR, pares <marimo-tex class=\"arithmatex\">||((n,m)||)</marimo-tex> do <code>itp_mc</code>; o Spacer n\u00e3o as exp\u00f5e;</li>\n<li><strong>invariante</strong>: n\u00famero de lemas do PDR, n\u00famero de cl\u00e1usulas em CNF para o <code>itp_mc</code> e o Spacer.</li>\n</ul>\n<span class=\"paragraph\">Como refer\u00eancia independente usamos uma <strong>pesquisa em largura</strong> em Python puro, sem Z3, sobre todos os estados\nalcan\u00e7\u00e1veis. Os <code>assert</code> no fim confirmam que os tr\u00eas algoritmos concordam com a BFS e entre si, e que todos os\ninvariantes passam em <code>e_invariante</code>.</span>\n<span class=\"paragraph\"><strong>Limite.</strong> A tabela corre para <marimo-tex class=\"arithmatex\">||(N = 2, 3||)</marimo-tex> (cerca de 30 s). Com <marimo-tex class=\"arithmatex\">||(N = 4||)</marimo-tex> todos os algoritmos continuam a acertar e\ntodos os invariantes passam em <code>e_invariante</code>, mas a execu\u00e7\u00e3o demora cerca de 18 minutos:</span>\n<table>\n<thead>\n<tr>\n<th>N = 4</th>\n<th>PDR</th>\n<th>itp_mc</th>\n<th>Spacer</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>segura</td>\n<td>197 s, 8 frames, 486 lemas</td>\n<td>455 s, 12 pares (6,5)</td>\n<td>1,4 s</td>\n</tr>\n<tr>\n<td>regenera</td>\n<td>392 s</td>\n<td>12 s, (3,2)</td>\n<td>1,8 s</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">O Spacer escala muito melhor: \u00e9 um PDR completo, com generaliza\u00e7\u00e3o por interpola\u00e7\u00e3o. O PDR did\u00e1tico s\u00f3\ngeneraliza retirando literais, e o <code>itp_mc</code> paga a elimina\u00e7\u00e3o de quantificadores dos interpolantes, que crescem\ncom <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex>. Por isso paramos em <marimo-tex class=\"arithmatex\">||(N = 3||)</marimo-tex>; basta mudar <code>NS</code> para incluir 4.</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tra\u00e7o de erro mais curto (N = 2, com regenera\u00e7\u00e3o): 5 passos.</strong> Validado: True</span>\n<table>\n<thead>\n<tr>\n<th>passo</th>\n<th>regra</th>\n<th>processo</th>\n<th>vari\u00e1veis verdadeiras</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0</td>\n<td>in\u00edcio</td>\n<td></td>\n<td>t0</td>\n</tr>\n<tr>\n<td>1</td>\n<td>pedir</td>\n<td>0</td>\n<td>w0, t0</td>\n</tr>\n<tr>\n<td>2</td>\n<td>pedir</td>\n<td>1</td>\n<td>w0, w1, t0</td>\n</tr>\n<tr>\n<td>3</td>\n<td>regenerar</td>\n<td>1</td>\n<td>w0, w1, t0, t1</td>\n</tr>\n<tr>\n<td>4</td>\n<td>entrar</td>\n<td>1</td>\n<td>w0, c1, t0, t1</td>\n</tr>\n<tr>\n<td>5</td>\n<td>entrar</td>\n<td>0</td>\n<td>c0, c1, t0, t1</td>\n</tr>\n</tbody>\n</table></span>"
           }
         }
       ],
@@ -438,6 +392,19 @@
     },
     {
       "id": "pHFh",
+      "code_hash": "63e4bc9ad324a2739bae243dcbb78f57",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"alinea-5\">Al\u00ednea 5</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NCOB",
       "code_hash": "ef28641a02ccbe137472921b9a5fe6ee",
       "outputs": [
         {
@@ -450,7 +417,7 @@
       "console": []
     },
     {
-      "id": "NCOB",
+      "id": "aqbW",
       "code_hash": "313f293965a00b58ff10203f1897bad6",
       "outputs": [
         {
@@ -463,7 +430,7 @@
       "console": []
     },
     {
-      "id": "aqbW",
+      "id": "TRpd",
       "code_hash": "c0204d06946ed4333bf8f84f112b025c",
       "outputs": [
         {
@@ -476,8 +443,8 @@
       "console": []
     },
     {
-      "id": "TRpd",
-      "code_hash": "594b4310be2181a6b374012e16a768b8",
+      "id": "TXez",
+      "code_hash": "658ba0e51b9ccaf1644b5e8060f7aa46",
       "outputs": [
         {
           "type": "data",
@@ -489,13 +456,13 @@
       "console": []
     },
     {
-      "id": "TXez",
+      "id": "dNNg",
       "code_hash": "fd8a28672f6c2a78c2939195bb72f733",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th>N</th>\n<th>variante</th>\n<th>algoritmo</th>\n<th>resultado</th>\n<th>BFS</th>\n<th>tempo (s)</th>\n<th>itera\u00e7\u00f5es</th>\n<th>invariante</th>\n<th>e_invariante</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2</td>\n<td>segura</td>\n<td>PDR</td>\n<td>safe</td>\n<td>safe</td>\n<td>4.06</td>\n<td>6</td>\n<td>12</td>\n<td>True</td>\n</tr>\n<tr>\n<td>2</td>\n<td>segura</td>\n<td>itp_mc</td>\n<td>safe</td>\n<td>safe</td>\n<td>0.63</td>\n<td>3 (1,1)</td>\n<td>619</td>\n<td>True</td>\n</tr>\n<tr>\n<td>2</td>\n<td>segura</td>\n<td>Spacer</td>\n<td>safe</td>\n<td>safe</td>\n<td>0.04</td>\n<td></td>\n<td>6</td>\n<td>True</td>\n</tr>\n<tr>\n<td>2</td>\n<td>regenera</td>\n<td>PDR</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>5.25</td>\n<td>7</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>2</td>\n<td>regenera</td>\n<td>itp_mc</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>1.14</td>\n<td>6 (3,2)</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>2</td>\n<td>regenera</td>\n<td>Spacer</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>0.10</td>\n<td></td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>3</td>\n<td>segura</td>\n<td>PDR</td>\n<td>safe</td>\n<td>safe</td>\n<td>26.17</td>\n<td>7</td>\n<td>100</td>\n<td>True</td>\n</tr>\n<tr>\n<td>3</td>\n<td>segura</td>\n<td>itp_mc</td>\n<td>safe</td>\n<td>safe</td>\n<td>7.28</td>\n<td>3 (1,1)</td>\n<td>10904</td>\n<td>True</td>\n</tr>\n<tr>\n<td>3</td>\n<td>segura</td>\n<td>Spacer</td>\n<td>safe</td>\n<td>safe</td>\n<td>0.26</td>\n<td></td>\n<td>20</td>\n<td>True</td>\n</tr>\n<tr>\n<td>3</td>\n<td>regenera</td>\n<td>PDR</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>31.86</td>\n<td>7</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>3</td>\n<td>regenera</td>\n<td>itp_mc</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>2.41</td>\n<td>6 (3,2)</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>3</td>\n<td>regenera</td>\n<td>Spacer</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>0.44</td>\n<td></td>\n<td></td>\n<td>\u2014</td>\n</tr>\n</tbody>\n</table></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th>N</th>\n<th>variante</th>\n<th>algoritmo</th>\n<th>resultado</th>\n<th>BFS</th>\n<th>tempo (s)</th>\n<th>itera\u00e7\u00f5es</th>\n<th>invariante</th>\n<th>e_invariante</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2</td>\n<td>segura</td>\n<td>PDR</td>\n<td>safe</td>\n<td>safe</td>\n<td>3.32</td>\n<td>6</td>\n<td>12</td>\n<td>True</td>\n</tr>\n<tr>\n<td>2</td>\n<td>segura</td>\n<td>itp_mc</td>\n<td>safe</td>\n<td>safe</td>\n<td>0.46</td>\n<td>3 (1,1)</td>\n<td>727</td>\n<td>True</td>\n</tr>\n<tr>\n<td>2</td>\n<td>segura</td>\n<td>Spacer</td>\n<td>safe</td>\n<td>safe</td>\n<td>0.04</td>\n<td></td>\n<td>11</td>\n<td>True</td>\n</tr>\n<tr>\n<td>2</td>\n<td>regenera</td>\n<td>PDR</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>3.99</td>\n<td>7</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>2</td>\n<td>regenera</td>\n<td>itp_mc</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>0.80</td>\n<td>6 (3,2)</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>2</td>\n<td>regenera</td>\n<td>Spacer</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>0.05</td>\n<td></td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>3</td>\n<td>segura</td>\n<td>PDR</td>\n<td>safe</td>\n<td>safe</td>\n<td>18.79</td>\n<td>7</td>\n<td>91</td>\n<td>True</td>\n</tr>\n<tr>\n<td>3</td>\n<td>segura</td>\n<td>itp_mc</td>\n<td>safe</td>\n<td>safe</td>\n<td>5.36</td>\n<td>3 (1,1)</td>\n<td>10335</td>\n<td>True</td>\n</tr>\n<tr>\n<td>3</td>\n<td>segura</td>\n<td>Spacer</td>\n<td>safe</td>\n<td>safe</td>\n<td>0.22</td>\n<td></td>\n<td>22</td>\n<td>True</td>\n</tr>\n<tr>\n<td>3</td>\n<td>regenera</td>\n<td>PDR</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>30.32</td>\n<td>7</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>3</td>\n<td>regenera</td>\n<td>itp_mc</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>1.52</td>\n<td>6 (3,2)</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>3</td>\n<td>regenera</td>\n<td>Spacer</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>0.22</td>\n<td></td>\n<td></td>\n<td>\u2014</td>\n</tr>\n</tbody>\n</table></span>"
           }
         }
       ],
@@ -503,14 +470,14 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "| N | variante | algoritmo | resultado | BFS | tempo (s) | itera\u00e7\u00f5es | invariante | e_invariante |\n|---|---|---|---|---|---|---|---|---|\n| 2 | segura | PDR | safe | safe | 4.06 | 6 | 12 | True |\n| 2 | segura | itp_mc | safe | safe | 0.63 | 3 (1,1) | 619 | True |\n| 2 | segura | Spacer | safe | safe | 0.04 |  | 6 | True |\n| 2 | regenera | PDR | unsafe | unsafe | 5.25 | 7 |  | \u2014 |\n| 2 | regenera | itp_mc | unsafe | unsafe | 1.14 | 6 (3,2) |  | \u2014 |\n| 2 | regenera | Spacer | unsafe | unsafe | 0.10 |  |  | \u2014 |\n| 3 | segura | PDR | safe | safe | 26.17 | 7 | 100 | True |\n| 3 | segura | itp_mc | safe | safe | 7.28 | 3 (1,1) | 10904 | True |\n| 3 | segura | Spacer | safe | safe | 0.26 |  | 20 | True |\n| 3 | regenera | PDR | unsafe | unsafe | 31.86 | 7 |  | \u2014 |\n| 3 | regenera | itp_mc | unsafe | unsafe | 2.41 | 6 (3,2) |  | \u2014 |\n| 3 | regenera | Spacer | unsafe | unsafe | 0.44 |  |  | \u2014 |\n",
+          "text": "| N | variante | algoritmo | resultado | BFS | tempo (s) | itera\u00e7\u00f5es | invariante | e_invariante |\n|---|---|---|---|---|---|---|---|---|\n| 2 | segura | PDR | safe | safe | 3.32 | 6 | 12 | True |\n| 2 | segura | itp_mc | safe | safe | 0.46 | 3 (1,1) | 727 | True |\n| 2 | segura | Spacer | safe | safe | 0.04 |  | 11 | True |\n| 2 | regenera | PDR | unsafe | unsafe | 3.99 | 7 |  | \u2014 |\n| 2 | regenera | itp_mc | unsafe | unsafe | 0.80 | 6 (3,2) |  | \u2014 |\n| 2 | regenera | Spacer | unsafe | unsafe | 0.05 |  |  | \u2014 |\n| 3 | segura | PDR | safe | safe | 18.79 | 7 | 91 | True |\n| 3 | segura | itp_mc | safe | safe | 5.36 | 3 (1,1) | 10335 | True |\n| 3 | segura | Spacer | safe | safe | 0.22 |  | 22 | True |\n| 3 | regenera | PDR | unsafe | unsafe | 30.32 | 7 |  | \u2014 |\n| 3 | regenera | itp_mc | unsafe | unsafe | 1.52 | 6 (3,2) |  | \u2014 |\n| 3 | regenera | Spacer | unsafe | unsafe | 0.22 |  |  | \u2014 |\n",
           "mimetype": "text/plain"
         }
       ]
     },
     {
-      "id": "dNNg",
-      "code_hash": "f45e610262f6fc35c3884dacf3b77074",
+      "id": "yCnT",
+      "code_hash": "36c4d4d86ca48cf469de34c91640dfa2",
       "outputs": [
         {
           "type": "data",
@@ -522,7 +489,40 @@
       "console": []
     },
     {
-      "id": "yCnT",
+      "id": "Ewui",
+      "code_hash": "71b10a8d39a0fd3639f3114b2ba42857",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"bonus\">B\u00f3nus</h2>\n<h3 id=\"invariante-a-mao\">Invariante \u00e0 m\u00e3o</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Ovtn",
+      "code_hash": "5106ea04d93fcb1dede6d321fcd6b70e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>True</pre>"
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\u00c9 invariante.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "wlCL",
       "code_hash": "e1932b20a8c0297f37f5f169ee2e7f32",
       "outputs": [
         {
