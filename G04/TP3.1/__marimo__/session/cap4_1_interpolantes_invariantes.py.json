@@ -1,0 +1,153 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "54a835e80ca535cbc2b6c2bd8dcb1f8e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "d89eef864a42610a1f2d74cf5f3237e6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"capitulo-4-1a-parte-interpolantes-e-invariantes\">Cap\u00edtulo 4 (1\u00aa parte) \u2014 Interpolantes e invariantes</h1>\n<span class=\"paragraph\">Este notebook acompanha a sec\u00e7\u00e3o <em>\"Interpolantes e Invariantes\"</em>.</span>\n<span class=\"paragraph\">Sejam <marimo-tex class=\"arithmatex\">||(A(x,w)||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(B(w,y)||)</marimo-tex> f\u00f3rmulas em que <marimo-tex class=\"arithmatex\">||(x||)</marimo-tex> s\u00f3 ocorre em <marimo-tex class=\"arithmatex\">||(A||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(y||)</marimo-tex> s\u00f3 ocorre em <marimo-tex class=\"arithmatex\">||(B||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(w||)</marimo-tex> s\u00e3o as vari\u00e1veis\ncomuns. Se <marimo-tex class=\"arithmatex\">||(A\\land B||)</marimo-tex> \u00e9 insatisfaz\u00edvel, um <strong>interpolante</strong> de <marimo-tex class=\"arithmatex\">||((A,B)||)</marimo-tex> \u00e9 uma f\u00f3rmula <marimo-tex class=\"arithmatex\">||(C||)</marimo-tex> tal que</span>\n<ul>\n<li><marimo-tex class=\"arithmatex\">||(C||)</marimo-tex> s\u00f3 cont\u00e9m as vari\u00e1veis comuns <marimo-tex class=\"arithmatex\">||(w||)</marimo-tex>;</li>\n<li><marimo-tex class=\"arithmatex\">||((A,\\neg C)||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||((C,B)||)</marimo-tex> s\u00e3o ambos mutuamente inconsistentes, isto \u00e9, <marimo-tex class=\"arithmatex\">||(A\\to C||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(C\\land B\\to\\bot||)</marimo-tex>.</li>\n</ul>\n<span class=\"paragraph\">O <strong>teorema de Craig</strong> garante a exist\u00eancia; <marimo-tex class=\"arithmatex\">||(C||)</marimo-tex> \u00e9 interpolante de <marimo-tex class=\"arithmatex\">||((A,B)||)</marimo-tex> sse <marimo-tex class=\"arithmatex\">||(\\neg C||)</marimo-tex> \u00e9 interpolante de <marimo-tex class=\"arithmatex\">||((B,A)||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "decd4251440e4e8a5e74479e5e198a54",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "3c78c56b2bad6944cae05ced1adc6987",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"tres-formas-de-calcular-um-interpolante\">Tr\u00eas formas de calcular um interpolante</h2>\n<span class=\"paragraph\">O texto refere que os <em>solvers</em> calculam interpolantes a partir de provas por refuta\u00e7\u00e3o (MathSAT) ou, no\nZ3, atrav\u00e9s de CHCs (ver o <em>Exemplo C</em> da 3\u00aa parte). Para f\u00f3rmulas de aritm\u00e9tica linear h\u00e1 ainda duas\nescolhas can\u00f3nicas, calcul\u00e1veis por elimina\u00e7\u00e3o de quantificadores:</span>\n<table>\n<thead>\n<tr>\n<th>m\u00e9todo</th>\n<th>defini\u00e7\u00e3o</th>\n<th>propriedade</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>mais forte</strong></td>\n<td><marimo-tex class=\"arithmatex\">||(C_\\bot\\equiv\\exists x\\cdot A(x,w)||)</marimo-tex></td>\n<td>todo o interpolante <marimo-tex class=\"arithmatex\">||(C||)</marimo-tex> verifica <marimo-tex class=\"arithmatex\">||(C_\\bot\\to C||)</marimo-tex></td>\n</tr>\n<tr>\n<td><strong>mais fraco</strong></td>\n<td><marimo-tex class=\"arithmatex\">||(C_\\top\\equiv\\neg\\exists y\\cdot B(w,y)||)</marimo-tex></td>\n<td>todo o interpolante <marimo-tex class=\"arithmatex\">||(C||)</marimo-tex> verifica <marimo-tex class=\"arithmatex\">||(C\\to C_\\top||)</marimo-tex></td>\n</tr>\n<tr>\n<td><strong>Spacer (CHC)</strong></td>\n<td>um modelo de <marimo-tex class=\"arithmatex\">||(A\\to\\mathit{Itp}(w)||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(\\;\\mathit{Itp}(w)\\land B\\to\\bot||)</marimo-tex></td>\n<td>qualquer um entre os dois</td>\n</tr>\n</tbody>\n</table></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "e2fbed48772a4eba39616de3d51afc73",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "927d5a324f8054394b7a6c9a4ccccf0a",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "35fdcd32df90cbadb95dc0639e4a0c9a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"experimentar\">Experimentar</h3>\n<span class=\"paragraph\">Vari\u00e1veis inteiras dispon\u00edveis: <code>a b c k w x y z</code>. O exemplo inicial \u00e9 o do texto (3\u00aa parte, <em>Exemplo C</em>):\n<marimo-tex class=\"arithmatex\">||(A\\equiv x&lt;a&lt;y||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(B\\equiv y&lt;b&lt;x||)</marimo-tex>; as vari\u00e1veis comuns s\u00e3o <marimo-tex class=\"arithmatex\">||(x,y||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "10371acee47ec17e29f5837aef853eb0",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "3288c7e159ce98c2ea9b8dc98f124c8b",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "81ea4e0c66fefbe052bb850d90cd82fc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"interpolantes-como-aproximacoes-superiores-de-r_n-e-u_m\">Interpolantes como aproxima\u00e7\u00f5es superiores de <marimo-tex class=\"arithmatex\">||(R_n||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(U_m||)</marimo-tex></h2>\n<span class=\"paragraph\">Num SFOTS <marimo-tex class=\"arithmatex\">||(\\Sigma\\equiv\\langle X,I,T,E\\rangle||)</marimo-tex>, se <marimo-tex class=\"arithmatex\">||(Q_{n,m}\\equiv R_n\\land(X_n=Y_m)\\land U_m||)</marimo-tex> \u00e9 <code>unsat</code>,\ntoma-se</span>\n<marimo-tex class=\"arithmatex\">||[\nA\\equiv R_n\\land(X_n=Y_m),\\qquad B\\equiv U_m .\n||]</marimo-tex><span class=\"paragraph\">A \u00fanica vari\u00e1vel comum \u00e9 <marimo-tex class=\"arithmatex\">||(Y_m||)</marimo-tex>; o interpolante <marimo-tex class=\"arithmatex\">||(C(Y_m)||)</marimo-tex> verifica <marimo-tex class=\"arithmatex\">||(R_n\\to C\\{Y_m/X_n\\}||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(U_m\\land C||)</marimo-tex> <code>unsat</code>.\nAssim <marimo-tex class=\"arithmatex\">||(C||)</marimo-tex> cont\u00e9m todos os estados acess\u00edveis em <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex> passos e nenhum estado a partir do qual <marimo-tex class=\"arithmatex\">||(E||)</marimo-tex> se atinge em <marimo-tex class=\"arithmatex\">||(m||)</marimo-tex> passos.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "62950d3cb0e82bf2b8e73cc7774b8cf5",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "440f3f40254b37f3b146b962bf420760",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "fb3f867376ab116197bc821c4f51e121",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "974f9d269bd18714c318bf692beed06f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"invariantes\">Invariantes</h2>\n<span class=\"paragraph\">Usa-se de novo o FOTS do <em>Exemplo 1</em> do primeiro notebook: <marimo-tex class=\"arithmatex\">||(X=\\{x,y\\}||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(I\\equiv(x=0)\\land(y=1)||)</marimo-tex>,\n<marimo-tex class=\"arithmatex\">||(T\\equiv(x'=y)\\land(y'=x+1)||)</marimo-tex>. As no\u00e7\u00f5es de invari\u00e2ncia, todas verific\u00e1veis com <marimo-tex class=\"arithmatex\">||(\\mathsf{SAT}||)</marimo-tex>:</span>\n<table>\n<thead>\n<tr>\n<th>no\u00e7\u00e3o</th>\n<th>tautologia</th>\n<th>teste <marimo-tex class=\"arithmatex\">||(\\mathsf{SAT}||)</marimo-tex></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><marimo-tex class=\"arithmatex\">||(P||)</marimo-tex> invariante</td>\n<td><marimo-tex class=\"arithmatex\">||(P\\land T\\to P'||)</marimo-tex></td>\n<td><marimo-tex class=\"arithmatex\">||(\\mathsf{SAT}(P\\land T\\land\\neg P')=\\emptyset||)</marimo-tex></td>\n</tr>\n<tr>\n<td><marimo-tex class=\"arithmatex\">||(P||)</marimo-tex> <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-invariante</td>\n<td><marimo-tex class=\"arithmatex\">||((P\\land T)^k\\to P^{k+1}||)</marimo-tex></td>\n<td><marimo-tex class=\"arithmatex\">||(\\mathsf{SAT}(P^k\\land T^k\\land\\neg P^{k+1})=\\emptyset||)</marimo-tex></td>\n</tr>\n<tr>\n<td><marimo-tex class=\"arithmatex\">||(P||)</marimo-tex> invariante relativo a <marimo-tex class=\"arithmatex\">||(Q||)</marimo-tex></td>\n<td><marimo-tex class=\"arithmatex\">||(Q\\land P\\land T\\to P'||)</marimo-tex></td>\n<td><marimo-tex class=\"arithmatex\">||(\\mathsf{SAT}(Q\\land P\\land T\\land\\neg P')=\\emptyset||)</marimo-tex></td>\n</tr>\n<tr>\n<td><marimo-tex class=\"arithmatex\">||(P||)</marimo-tex> <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex>-\u00e1rio invariante para <marimo-tex class=\"arithmatex\">||(F||)</marimo-tex> <marimo-tex class=\"arithmatex\">||((n{+}1)||)</marimo-tex>-\u00e1rio</td>\n<td><marimo-tex class=\"arithmatex\">||(P\\land F\\to P'||)</marimo-tex></td>\n<td><marimo-tex class=\"arithmatex\">||(\\mathsf{SAT}(P\\land F\\land\\neg P')=\\emptyset||)</marimo-tex></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">A \u00faltima linha generaliza as outras: com <marimo-tex class=\"arithmatex\">||(P\\leftarrow P^k||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(F\\leftarrow T^k||)</marimo-tex> obt\u00e9m-se a <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-invari\u00e2ncia.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "b3b5baac7b7c78244a0431e3a273de21",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "ae75d63b1e44e63213c4e03c44d7df3e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "3aec6341aecd2cd23f7c9287ec8ec99c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Com os valores iniciais: <marimo-tex class=\"arithmatex\">||(x\\ge0||)</marimo-tex> n\u00e3o \u00e9 invariante (de <marimo-tex class=\"arithmatex\">||(x\\ge0||)</marimo-tex> nada se sabe sobre <marimo-tex class=\"arithmatex\">||(y||)</marimo-tex>, e <marimo-tex class=\"arithmatex\">||(x'=y||)</marimo-tex>), mas \u00e9\n2-invariante e \u00e9 invariante <strong>relativo</strong> a <marimo-tex class=\"arithmatex\">||(y\\ge0||)</marimo-tex>; por sua vez <marimo-tex class=\"arithmatex\">||(y\\ge0||)</marimo-tex> tamb\u00e9m n\u00e3o \u00e9 invariante sozinho,\nmas a conjun\u00e7\u00e3o <marimo-tex class=\"arithmatex\">||(x\\ge0\\land y\\ge0||)</marimo-tex> j\u00e1 o \u00e9. A invari\u00e2ncia relativa \u00e9 a forma de \"refor\u00e7ar\" um candidato\ncom informa\u00e7\u00e3o extra \u2014 exatamente o que faz o <em>strengthening</em> no PDR.</span>\n<span class=\"paragraph\"><strong>Invariantes de <marimo-tex class=\"arithmatex\">||(T||)</marimo-tex> e de <marimo-tex class=\"arithmatex\">||(B\\equiv T^{-1}||)</marimo-tex>.</strong> <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex> \u00e9 invariante de <marimo-tex class=\"arithmatex\">||(T||)</marimo-tex> sse <marimo-tex class=\"arithmatex\">||(\\neg P||)</marimo-tex> \u00e9 invariante de <marimo-tex class=\"arithmatex\">||(B||)</marimo-tex>,\nporque <marimo-tex class=\"arithmatex\">||(\\exists s,r\\cdot P(s)\\land T(s,r)\\land\\neg P(r)||)</marimo-tex> e\n<marimo-tex class=\"arithmatex\">||(\\exists s,r\\cdot\\neg P(r)\\land B(r,s)\\land\\neg(\\neg P(s))||)</marimo-tex> s\u00e3o a mesma f\u00f3rmula.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

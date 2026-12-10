@@ -8,13 +8,27 @@
     {
       "id": "setup",
       "code_hash": "413877d3bb679e2cc6a1db1aaf015423",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
       "console": []
     },
     {
       "id": "Hbol",
       "code_hash": "c5c95af9b0ff254bc0df555a46606e76",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
       "console": []
     },
     {
@@ -33,8 +47,22 @@
     {
       "id": "vblA",
       "code_hash": "1c9f48d08047a78fa3f80dee0eb9b897",
-      "outputs": [],
-      "console": []
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "2 1\n4 9\n6 49\n8 225\n10 961\n12 3969\n14 16129\n",
+          "mimetype": "text/plain"
+        }
+      ]
     },
     {
       "id": "bkHC",
@@ -52,13 +80,27 @@
     {
       "id": "lEQa",
       "code_hash": "6e3fdb264d68faad5622c72b24e0ef4f",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
       "console": []
     },
     {
       "id": "PKri",
       "code_hash": "056a9f65e4168f98a32e677289e7acc2",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='PKri-0' random-id='10112f4d-0493-29a7-d281-b6a5be2b8c51'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;tipo&#92;&quot;:&#92;&quot;int&#92;&quot;,&#92;&quot;Q&#92;&quot;:&#92;&quot;phi&#92;&quot;,&#92;&quot;system&#92;&quot;:true,&#92;&quot;do&#92;&quot;:true,&#92;&quot;body&#92;&quot;:true,&#92;&quot;stop&#92;&quot;:true,&#92;&quot;error&#92;&quot;:true},{&#92;&quot;tipo&#92;&quot;:&#92;&quot;int&#92;&quot;,&#92;&quot;Q&#92;&quot;:&#92;&quot;s &#92;u003c= n&#92;&quot;,&#92;&quot;system&#92;&quot;:true,&#92;&quot;do&#92;&quot;:true,&#92;&quot;body&#92;&quot;:true,&#92;&quot;stop&#92;&quot;:true,&#92;&quot;error&#92;&quot;:true},{&#92;&quot;tipo&#92;&quot;:&#92;&quot;bv&#92;&quot;,&#92;&quot;Q&#92;&quot;:&#92;&quot;phi&#92;&quot;,&#92;&quot;system&#92;&quot;:true,&#92;&quot;do&#92;&quot;:true,&#92;&quot;body&#92;&quot;:true,&#92;&quot;stop&#92;&quot;:true,&#92;&quot;error&#92;&quot;:true},{&#92;&quot;tipo&#92;&quot;:&#92;&quot;bv&#92;&quot;,&#92;&quot;Q&#92;&quot;:&#92;&quot;s &#92;u003c= n&#92;&quot;,&#92;&quot;system&#92;&quot;:true,&#92;&quot;do&#92;&quot;:true,&#92;&quot;body&#92;&quot;:true,&#92;&quot;stop&#92;&quot;:true,&#92;&quot;error&#92;&quot;:true}]&quot;' data-total-rows='4' data-total-columns='7' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-show-filters='false' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
       "console": []
     },
     {
@@ -77,13 +119,34 @@
     {
       "id": "SFPL",
       "code_hash": "6195cdd92d7fb24f4a8ffbd62bab6753",
-      "outputs": [],
-      "console": []
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "CFA  kind=int  w=4  B=9  M=15\nLocais: ['system', 'do', 'body', 'stop', 'error']\n  system  -> do     guarda: And(0 <= n, Not(9 <= n), 0 == r, 1 == s, 1 == t)\n  do      -> stop   guarda: Not(s <= n)\n  do      -> body   guarda: And(s <= n, s + t <= 13)\n  do      -> error  guarda: And(s <= n, Not(s + t <= 13))\n  body    -> do     guarda: True\nCFA  kind=bv  w=4  B=9  M=15  (contas internas em 10 bits)\nLocais: ['system', 'do', 'body', 'stop', 'error']\n  system  -> do     guarda: And(Not(ULE(9, n)), r == 0, s == 1, t == 1)\n  do      -> stop   guarda: Not(ULE(s, n))\n  do      -> body   guarda: And(ULE(s, n),\n    Extract(9, 4, 2 + Concat(0, s) + Concat(0, t)) == 0)\n  do      -> error  guarda: And(ULE(s, n),\n    Not(Extract(9, 4, 2 + Concat(0, s) + Concat(0, t)) == 0))\n  body    -> do     guarda: True\n",
+          "mimetype": "text/plain"
+        }
+      ]
     },
     {
       "id": "BYtC",
       "code_hash": "990c8b4bfe2e833ad7c48efd2822229d",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-mermaid data-diagram='&quot;flowchart LR&#92;n    system[&#92;&quot;system&#92;u003cbr/&#92;u003ehavoc(n)&#92;&quot;]&#92;n    do[&#92;&quot;do&#92;u003cbr/&#92;u003eT = identidade&#92;&quot;]&#92;n    body[&#92;&quot;body&#92;u003cbr/&#92;u003er#39; = r+1&#92;u003cbr/&#92;u003et#39; = t+2&#92;u003cbr/&#92;u003es#39; = s + t#39;&#92;&quot;]&#92;n    stop([&#92;&quot;stop&#92;u003cbr/&#92;u003epost: r\u00b2 \u2264 n #lt; (r+1)\u00b2&#92;&quot;])&#92;n    error([&#92;&quot;error&#92;u003cbr/&#92;u003eoverflow&#92;&quot;])&#92;n    system --&#92;u003e|&#92;&quot;0 \u2264 n #lt; B=9, r=0, s=1, t=1&#92;&quot;| do&#92;n    do --&#92;u003e|&#92;&quot;s #gt; n&#92;&quot;| stop&#92;n    do --&#92;u003e|&#92;&quot;s \u2264 n \u2227 s+t+2 \u2264 M=15&#92;&quot;| body&#92;n    do --&#92;u003e|&#92;&quot;s \u2264 n \u2227 s+t+2 #gt; M=15&#92;&quot;| error&#92;n    body --&#92;u003e|&#92;&quot;True&#92;&quot;| do&#92;n    classDef bom fill:#d4edda,stroke:#2e7d32,color:#000&#92;n    classDef mau fill:#f8d7da,stroke:#c62828,color:#000&#92;n    class stop bom&#92;n    class error mau&quot;'></marimo-mermaid></div>"
+          }
+        }
+      ],
       "console": []
     },
     {
@@ -102,8 +165,22 @@
     {
       "id": "Kclp",
       "code_hash": "37fd1cbfbf0350c3bd06ac98b3c6ea3d",
-      "outputs": [],
-      "console": []
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "int coincide com o programa\nbv coincide com o programa\n",
+          "mimetype": "text/plain"
+        }
+      ]
     },
     {
       "id": "emfo",
@@ -121,14 +198,35 @@
     {
       "id": "Hstk",
       "code_hash": "b58efb34d7ad759858ba1d7e3b61e0a2",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
       "console": []
     },
     {
       "id": "nWHF",
       "code_hash": "84291e6abd342952b9945f0c21b7916f",
-      "outputs": [],
-      "console": []
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "bv w=4 B=9 pre: Spacer sat (0.3s)\n   modelo do Spacer v\u00e1lido: True\n   modelo candidato v\u00e1lido: True\nbv w=4 B=9 pos: Spacer sat (0.3s)\n   modelo do Spacer v\u00e1lido: True\n   modelo candidato v\u00e1lido: True\nbv w=4 B=10 pre: Spacer unsat (0.3s)\n   tra\u00e7o: system \u2192 do \u2192 body \u2192 do \u2192 body \u2192 do \u2192 error\n   modelo candidato v\u00e1lido: False\nbv w=4 B=10 pos: Spacer unsat (0.3s)\n   tra\u00e7o: system \u2192 do \u2192 body \u2192 do \u2192 body \u2192 do \u2192 error\n   modelo candidato v\u00e1lido: False\n",
+          "mimetype": "text/plain"
+        }
+      ]
     },
     {
       "id": "iLit",
@@ -146,8 +244,22 @@
     {
       "id": "ZHCJ",
       "code_hash": "d0d665ac580f278e91e08bd7fe5eec4e",
-      "outputs": [],
-      "console": []
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "menor n com overflow == B_max(w) para w = 2..12\n{'local': 'system', 'n': 0, 'r': 0, 's': 1, 't': 1}\n{'local': 'do', 'n': 9, 'r': 0, 's': 1, 't': 1}\n{'local': 'body', 'n': 9, 'r': 0, 's': 1, 't': 1}\n{'local': 'do', 'n': 9, 'r': 1, 's': 4, 't': 3}\n{'local': 'body', 'n': 9, 'r': 1, 's': 4, 't': 3}\n{'local': 'do', 'n': 9, 'r': 2, 's': 9, 't': 5}\n{'local': 'error', 'n': 9, 'r': 2, 's': 9, 't': 5}\ntra\u00e7o v\u00e1lido no CFA: True\n",
+          "mimetype": "text/plain"
+        }
+      ]
     },
     {
       "id": "ROlb",
