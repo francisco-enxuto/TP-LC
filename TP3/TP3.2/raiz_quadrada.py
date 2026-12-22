@@ -862,7 +862,7 @@ def _(
 
         if tr is None or tr[0]["local"] != "system" or tr[-1]["local"] != "error":
             return False
-    
+
         for a, b in zip(tr, tr[1:]):
             l, l2 = a["local"], b["local"]
             if (l, l2) not in cfa.sw:
@@ -1007,9 +1007,11 @@ def _():
 
     Além disso, o Claude foi utilizado para gerar toda a documentação em Markdown deste trabalho, bem como para explicar a matéria e aconselhar sobre as estratégias adotadas.
 
-    Claude 1: https://claude.ai/chat/715df989-e303-4198-9426-ac37fa22f2d7
+    Claude 1: https://claude.ai/share/e4378d80-5bdf-4bbc-9613-122fb6a41c2d
 
-    Claude 2: https://claude.ai/chat/5296fe6f-37d5-4871-84fc-5379a2a90935
+    Claude 2: https://claude.ai/share/a3c32348-4521-4492-a887-6dc3855d34ff
+
+    Claude 3: https://claude.ai/share/26c21c74-919f-4124-8af3-a8eb22319628
     """)
     return
 

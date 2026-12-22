@@ -1,21 +1,14 @@
 {
   "version": "1",
   "metadata": {
-    "marimo_version": "0.25.1",
+    "marimo_version": "0.25.2",
     "script_metadata_hash": null
   },
   "cells": [
     {
       "id": "Hbol",
       "code_hash": "bbfbaa077ba1a6e3ecbd2f122538a255",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
@@ -34,118 +27,55 @@
     {
       "id": "vblA",
       "code_hash": "d3fa9d5c7b75971d8462f4a33583c6e7",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
       "id": "bkHC",
       "code_hash": "b229d188e9e319e952fd937f9a7a6154",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
       "id": "lEQa",
       "code_hash": "f09c05ee601a6e323790618ad10e69c5",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
       "id": "PKri",
       "code_hash": "fce9d43d245ce0cf9e1eb138413df7bf",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
       "id": "Xref",
       "code_hash": "b3f0621add02df87044ce3dbbc478926",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"parametros\">Par\u00e2metros</h3></span><marimo-ui-element object-id='Xref-0' random-id='520712bd-9ea5-4b98-c126-ad0b8b5535d8'><marimo-dropdown data-initial-value='[&quot;1. contador (seguro)&quot;]' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eExemplo&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='[&quot;1. contador (seguro)&quot;,&quot;2. contador sem n \u2265 0 (inseguro)&quot;,&quot;3. passo 2 (inseguro, contra-exemplo longo)&quot;,&quot;4. duas velocidades (seguro; precisa de generaliza\u00e7\u00e3o)&quot;,&quot;5. transfer\u00eancia (seguro; este PDR diverge)&quot;]' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element><marimo-ui-element object-id='Xref-1' random-id='ee2dcb25-f061-f5dd-3306-75ae0f6abcfd'><marimo-checkbox data-initial-value='true' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003epredecessores por MBP (desligado: um estado concreto)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-disabled='false'></marimo-checkbox></marimo-ui-element><marimo-ui-element object-id='Xref-2' random-id='c7da558d-6bd8-9241-9912-d3efc90ac11e'><marimo-checkbox data-initial-value='true' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003egeneralizar os lemas (retirar literais)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-disabled='false'></marimo-checkbox></marimo-ui-element><marimo-ui-element object-id='Xref-3' random-id='854f62d2-542a-e225-325c-3b847a7ed2ab'><marimo-slider data-initial-value='10' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003en\u00famero m\u00e1ximo de frames N&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='2' data-stop='14' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element></div>"
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
       "id": "SFPL",
       "code_hash": "556bf999a8c818346d76934bcf6fe1d7",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Programa:</strong> <code>assume n \u2265 0; x := 0; while x &lt; n: x := x+1; assert x = n</code></span>\n<span class=\"paragraph\"><strong>Ramos e rela\u00e7\u00f5es <marimo-tex class=\"arithmatex\">||(\\tau_{\\ell,\\ell'}||)</marimo-tex>:</strong></span>\n<div class=\"language-teratermmacro codehilite\"><pre><span></span><code><span class=\"nv\">system</span><span class=\"w\"> </span>\u2192<span class=\"w\"> </span><span class=\"k\">do</span><span class=\"w\">     </span><span class=\"nv\">And</span><span class=\"ss\">(</span><span class=\"nv\">x</span><span class=\"s1\">' == 0, n'</span><span class=\"w\"> </span><span class=\"o\">&gt;=</span><span class=\"w\"> </span><span class=\"mi\">0</span><span class=\"ss\">)</span>\n<span class=\"w\">    </span><span class=\"k\">do</span><span class=\"w\"> </span>\u2192<span class=\"w\"> </span><span class=\"k\">do</span><span class=\"w\">     </span><span class=\"nv\">And</span><span class=\"ss\">(</span><span class=\"nv\">x</span><span class=\"w\"> </span><span class=\"o\">&lt;</span><span class=\"w\"> </span><span class=\"nv\">n</span>,<span class=\"w\"> </span><span class=\"nv\">x</span><span class=\"s1\">' == x + 1, n'</span><span class=\"w\"> </span><span class=\"o\">==</span><span class=\"w\"> </span><span class=\"nv\">n</span><span class=\"ss\">)</span>\n<span class=\"w\">    </span><span class=\"k\">do</span><span class=\"w\"> </span>\u2192<span class=\"w\"> </span><span class=\"nv\">stop</span><span class=\"w\">   </span><span class=\"nv\">And</span><span class=\"ss\">(</span><span class=\"nv\">x</span><span class=\"w\"> </span><span class=\"o\">&gt;=</span><span class=\"w\"> </span><span class=\"nv\">n</span>,<span class=\"w\"> </span><span class=\"nv\">x</span><span class=\"s1\">' == x, n'</span><span class=\"w\"> </span><span class=\"o\">==</span><span class=\"w\"> </span><span class=\"nv\">n</span><span class=\"ss\">)</span>\n<span class=\"w\">  </span><span class=\"nv\">stop</span><span class=\"w\"> </span>\u2192<span class=\"w\"> </span><span class=\"nv\">error</span><span class=\"w\">  </span><span class=\"nv\">And</span><span class=\"ss\">(</span><span class=\"nv\">x</span><span class=\"w\"> </span><span class=\"o\">!=</span><span class=\"w\"> </span><span class=\"nv\">n</span>,<span class=\"w\"> </span><span class=\"nv\">x</span><span class=\"s1\">' == x, n'</span><span class=\"w\"> </span><span class=\"o\">==</span><span class=\"w\"> </span><span class=\"nv\">n</span><span class=\"ss\">)</span>\n</code></pre></div></span>"
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
       "id": "BYtC",
       "code_hash": "22825fc7e47baba3f343c89efc2e98c0",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
       "id": "RGSE",
       "code_hash": "c8339178ec2c24f0352a21ff3dd1d893",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"resultado-sat\">Resultado: <strong>sat</strong></h2>\n<span class=\"paragraph\">N = 3, 9 obriga\u00e7\u00f5es tratadas, 0.14 s. O Spacer d\u00e1 <strong>sat</strong> para o mesmo sistema.</span>\n<span class=\"paragraph\">Existe modelo: o CFA \u00e9 <strong>seguro</strong>. Interpreta\u00e7\u00e3o dos predicados (o \u00faltimo frame):</span>\n<div class=\"language-scdoc codehilite\"><pre><span></span><code>P_system(X) \u2261 True\nP_stop(X) \u2261 x == n\nP_do(X) \u2261 Not(And(x &gt;= n, Not(n == x)))\nP_error(X) \u2261 False\n</code></pre></div>\n<span class=\"paragraph\">Verifica\u00e7\u00e3o independente de que \u00e9 um modelo das CHC's: <strong>True</strong>.</span></span></div>"
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
       "id": "Kclp",
       "code_hash": "f74da0205c0887815a785da5b599071c",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/html": "<marimo-accordion data-labels='[&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eRegisto do algoritmo (13 linhas)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;,&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eLemas no fim (4). F_i(\u2113) \u00e9 a conjun\u00e7\u00e3o dos lemas de \u2113 com n\u00edvel \u2265 i&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;]' data-multiple='false' data-expanded='[]'><div><marimo-ui-element object-id='Kclp-0' random-id='b28ba41b-3096-9676-32dc-ebbbfdb0a1e3'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;N&#92;&quot;:1,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;novo frame&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;N = 1&#92;&quot;},{&#92;&quot;N&#92;&quot;:1,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;lema em F_1&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;error&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;False&#92;&quot;},{&#92;&quot;N&#92;&quot;:2,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;novo frame&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;N = 2&#92;&quot;},{&#92;&quot;N&#92;&quot;:2,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;obriga\u00e7\u00e3o de n\u00edvel 1&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;stop&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;Not(x == n)&#92;&quot;},{&#92;&quot;N&#92;&quot;:2,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;lema em F_1&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;stop&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;False&#92;&quot;},{&#92;&quot;N&#92;&quot;:2,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;lema em F_2&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;error&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;False&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;novo frame&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;N = 3&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;obriga\u00e7\u00e3o de n\u00edvel 2&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;stop&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;Not(x == n)&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;obriga\u00e7\u00e3o de n\u00edvel 1&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;do&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;And(x &#92;u003e= n, Not(n == x))&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;lema em F_3&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;do&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;Not(And(x &#92;u003e= n, Not(n == x)))&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;lema em F_3&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;stop&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;x == n&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;lema em F_3&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;error&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;False&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;a\u00e7\u00e3o&#92;&quot;:&#92;&quot;ponto fixo&#92;&quot;,&#92;&quot;local&#92;&quot;:&#92;&quot;&#92;&quot;,&#92;&quot;f\u00f3rmula&#92;&quot;:&#92;&quot;F_2 = F_3&#92;&quot;}]&quot;' data-total-rows='13' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='25' data-show-filters='false' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div><div><marimo-ui-element object-id='Kclp-1' random-id='2450dca5-3105-9897-ee36-3617b2fc28c9'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;local&#92;&quot;:&#92;&quot;stop&#92;&quot;,&#92;&quot;n\u00edvel&#92;&quot;:1,&#92;&quot;lema&#92;&quot;:&#92;&quot;False&#92;&quot;},{&#92;&quot;local&#92;&quot;:&#92;&quot;stop&#92;&quot;,&#92;&quot;n\u00edvel&#92;&quot;:3,&#92;&quot;lema&#92;&quot;:&#92;&quot;x == n&#92;&quot;},{&#92;&quot;local&#92;&quot;:&#92;&quot;do&#92;&quot;,&#92;&quot;n\u00edvel&#92;&quot;:3,&#92;&quot;lema&#92;&quot;:&#92;&quot;Not(And(x &#92;u003e= n, Not(n == x)))&#92;&quot;},{&#92;&quot;local&#92;&quot;:&#92;&quot;error&#92;&quot;,&#92;&quot;n\u00edvel&#92;&quot;:3,&#92;&quot;lema&#92;&quot;:&#92;&quot;False&#92;&quot;}]&quot;' data-total-rows='4' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='25' data-show-filters='false' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div></marimo-accordion>"
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
