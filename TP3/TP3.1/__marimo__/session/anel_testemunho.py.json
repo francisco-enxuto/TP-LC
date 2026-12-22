@@ -228,7 +228,7 @@
       "console": []
     },
     {
-      "id": "ROlb",
+      "id": "ZHCJ",
       "code_hash": "3be94f43764d6516d0abe676004ac709",
       "outputs": [
         {
@@ -241,7 +241,7 @@
       "console": []
     },
     {
-      "id": "qnkX",
+      "id": "ROlb",
       "code_hash": "d76d75b696a43c547977be8bf7ad2cf5",
       "outputs": [
         {
@@ -254,7 +254,7 @@
       "console": []
     },
     {
-      "id": "TqIu",
+      "id": "qnkX",
       "code_hash": "a95eb85157f30c377401fcee08970513",
       "outputs": [
         {
@@ -267,7 +267,7 @@
       "console": []
     },
     {
-      "id": "Vxnm",
+      "id": "TqIu",
       "code_hash": "d0342b762c601d93c6708f55c3dbcdc6",
       "outputs": [
         {
@@ -280,7 +280,7 @@
       "console": []
     },
     {
-      "id": "DnEU",
+      "id": "Vxnm",
       "code_hash": "167a65497c907284ff6088ddb183d7b5",
       "outputs": [
         {
@@ -293,7 +293,7 @@
       "console": []
     },
     {
-      "id": "ulZA",
+      "id": "DnEU",
       "code_hash": "ef7fa2c710ed3f9bc5ac9a0fa111a23c",
       "outputs": [
         {
@@ -313,7 +313,7 @@
       ]
     },
     {
-      "id": "ecfG",
+      "id": "ulZA",
       "code_hash": "cbd8159985b82d909e453d7bc1f824db",
       "outputs": [
         {
@@ -326,7 +326,7 @@
       "console": []
     },
     {
-      "id": "Pvdt",
+      "id": "ecfG",
       "code_hash": "c387369d01ef2bad1406855b1974719f",
       "outputs": [
         {
@@ -339,7 +339,7 @@
       "console": []
     },
     {
-      "id": "ZBYS",
+      "id": "Pvdt",
       "code_hash": "3641d48d6ae604ab73c8015a3a1b9243",
       "outputs": [
         {
@@ -352,7 +352,7 @@
       "console": []
     },
     {
-      "id": "aLJB",
+      "id": "ZBYS",
       "code_hash": "ae6101f02d698e68708418d8303bb2d2",
       "outputs": [
         {
@@ -365,7 +365,7 @@
       "console": []
     },
     {
-      "id": "nHfw",
+      "id": "aLJB",
       "code_hash": "ac90b1dffbcf42a533cb4afcf4ee8932",
       "outputs": [
         {
@@ -378,7 +378,7 @@
       "console": []
     },
     {
-      "id": "xXTn",
+      "id": "nHfw",
       "code_hash": "f810ad290ce54be968a28d3ac1d3e5d4",
       "outputs": [
         {
@@ -391,7 +391,7 @@
       "console": []
     },
     {
-      "id": "pHFh",
+      "id": "xXTn",
       "code_hash": "63e4bc9ad324a2739bae243dcbb78f57",
       "outputs": [
         {
@@ -404,7 +404,7 @@
       "console": []
     },
     {
-      "id": "NCOB",
+      "id": "AjVT",
       "code_hash": "ef28641a02ccbe137472921b9a5fe6ee",
       "outputs": [
         {
@@ -417,7 +417,7 @@
       "console": []
     },
     {
-      "id": "aqbW",
+      "id": "pHFh",
       "code_hash": "313f293965a00b58ff10203f1897bad6",
       "outputs": [
         {
@@ -430,7 +430,7 @@
       "console": []
     },
     {
-      "id": "TRpd",
+      "id": "NCOB",
       "code_hash": "c0204d06946ed4333bf8f84f112b025c",
       "outputs": [
         {
@@ -443,7 +443,7 @@
       "console": []
     },
     {
-      "id": "TXez",
+      "id": "aqbW",
       "code_hash": "658ba0e51b9ccaf1644b5e8060f7aa46",
       "outputs": [
         {
@@ -456,13 +456,13 @@
       "console": []
     },
     {
-      "id": "dNNg",
+      "id": "TRpd",
       "code_hash": "fd8a28672f6c2a78c2939195bb72f733",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th>N</th>\n<th>variante</th>\n<th>algoritmo</th>\n<th>resultado</th>\n<th>BFS</th>\n<th>tempo (s)</th>\n<th>itera\u00e7\u00f5es</th>\n<th>invariante</th>\n<th>e_invariante</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2</td>\n<td>segura</td>\n<td>PDR</td>\n<td>safe</td>\n<td>safe</td>\n<td>3.32</td>\n<td>6</td>\n<td>12</td>\n<td>True</td>\n</tr>\n<tr>\n<td>2</td>\n<td>segura</td>\n<td>itp_mc</td>\n<td>safe</td>\n<td>safe</td>\n<td>0.46</td>\n<td>3 (1,1)</td>\n<td>727</td>\n<td>True</td>\n</tr>\n<tr>\n<td>2</td>\n<td>segura</td>\n<td>Spacer</td>\n<td>safe</td>\n<td>safe</td>\n<td>0.04</td>\n<td></td>\n<td>11</td>\n<td>True</td>\n</tr>\n<tr>\n<td>2</td>\n<td>regenera</td>\n<td>PDR</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>3.99</td>\n<td>7</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>2</td>\n<td>regenera</td>\n<td>itp_mc</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>0.80</td>\n<td>6 (3,2)</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>2</td>\n<td>regenera</td>\n<td>Spacer</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>0.05</td>\n<td></td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>3</td>\n<td>segura</td>\n<td>PDR</td>\n<td>safe</td>\n<td>safe</td>\n<td>18.79</td>\n<td>7</td>\n<td>91</td>\n<td>True</td>\n</tr>\n<tr>\n<td>3</td>\n<td>segura</td>\n<td>itp_mc</td>\n<td>safe</td>\n<td>safe</td>\n<td>5.36</td>\n<td>3 (1,1)</td>\n<td>10335</td>\n<td>True</td>\n</tr>\n<tr>\n<td>3</td>\n<td>segura</td>\n<td>Spacer</td>\n<td>safe</td>\n<td>safe</td>\n<td>0.22</td>\n<td></td>\n<td>22</td>\n<td>True</td>\n</tr>\n<tr>\n<td>3</td>\n<td>regenera</td>\n<td>PDR</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>30.32</td>\n<td>7</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>3</td>\n<td>regenera</td>\n<td>itp_mc</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>1.52</td>\n<td>6 (3,2)</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>3</td>\n<td>regenera</td>\n<td>Spacer</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>0.22</td>\n<td></td>\n<td></td>\n<td>\u2014</td>\n</tr>\n</tbody>\n</table></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th>N</th>\n<th>variante</th>\n<th>algoritmo</th>\n<th>resultado</th>\n<th>BFS</th>\n<th>tempo (s)</th>\n<th>itera\u00e7\u00f5es</th>\n<th>invariante</th>\n<th>e_invariante</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2</td>\n<td>segura</td>\n<td>PDR</td>\n<td>safe</td>\n<td>safe</td>\n<td>2.65</td>\n<td>6</td>\n<td>12</td>\n<td>True</td>\n</tr>\n<tr>\n<td>2</td>\n<td>segura</td>\n<td>itp_mc</td>\n<td>safe</td>\n<td>safe</td>\n<td>0.60</td>\n<td>3 (1,1)</td>\n<td>727</td>\n<td>True</td>\n</tr>\n<tr>\n<td>2</td>\n<td>segura</td>\n<td>Spacer</td>\n<td>safe</td>\n<td>safe</td>\n<td>0.12</td>\n<td></td>\n<td>11</td>\n<td>True</td>\n</tr>\n<tr>\n<td>2</td>\n<td>regenera</td>\n<td>PDR</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>4.70</td>\n<td>7</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>2</td>\n<td>regenera</td>\n<td>itp_mc</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>0.59</td>\n<td>6 (3,2)</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>2</td>\n<td>regenera</td>\n<td>Spacer</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>0.06</td>\n<td></td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>3</td>\n<td>segura</td>\n<td>PDR</td>\n<td>safe</td>\n<td>safe</td>\n<td>18.30</td>\n<td>7</td>\n<td>83</td>\n<td>True</td>\n</tr>\n<tr>\n<td>3</td>\n<td>segura</td>\n<td>itp_mc</td>\n<td>safe</td>\n<td>safe</td>\n<td>4.43</td>\n<td>3 (1,1)</td>\n<td>10500</td>\n<td>True</td>\n</tr>\n<tr>\n<td>3</td>\n<td>segura</td>\n<td>Spacer</td>\n<td>safe</td>\n<td>safe</td>\n<td>0.23</td>\n<td></td>\n<td>17</td>\n<td>True</td>\n</tr>\n<tr>\n<td>3</td>\n<td>regenera</td>\n<td>PDR</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>25.94</td>\n<td>7</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>3</td>\n<td>regenera</td>\n<td>itp_mc</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>1.51</td>\n<td>6 (3,2)</td>\n<td></td>\n<td>\u2014</td>\n</tr>\n<tr>\n<td>3</td>\n<td>regenera</td>\n<td>Spacer</td>\n<td>unsafe</td>\n<td>unsafe</td>\n<td>0.34</td>\n<td></td>\n<td></td>\n<td>\u2014</td>\n</tr>\n</tbody>\n</table></span>"
           }
         }
       ],
@@ -470,13 +470,13 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "| N | variante | algoritmo | resultado | BFS | tempo (s) | itera\u00e7\u00f5es | invariante | e_invariante |\n|---|---|---|---|---|---|---|---|---|\n| 2 | segura | PDR | safe | safe | 3.32 | 6 | 12 | True |\n| 2 | segura | itp_mc | safe | safe | 0.46 | 3 (1,1) | 727 | True |\n| 2 | segura | Spacer | safe | safe | 0.04 |  | 11 | True |\n| 2 | regenera | PDR | unsafe | unsafe | 3.99 | 7 |  | \u2014 |\n| 2 | regenera | itp_mc | unsafe | unsafe | 0.80 | 6 (3,2) |  | \u2014 |\n| 2 | regenera | Spacer | unsafe | unsafe | 0.05 |  |  | \u2014 |\n| 3 | segura | PDR | safe | safe | 18.79 | 7 | 91 | True |\n| 3 | segura | itp_mc | safe | safe | 5.36 | 3 (1,1) | 10335 | True |\n| 3 | segura | Spacer | safe | safe | 0.22 |  | 22 | True |\n| 3 | regenera | PDR | unsafe | unsafe | 30.32 | 7 |  | \u2014 |\n| 3 | regenera | itp_mc | unsafe | unsafe | 1.52 | 6 (3,2) |  | \u2014 |\n| 3 | regenera | Spacer | unsafe | unsafe | 0.22 |  |  | \u2014 |\n",
+          "text": "| N | variante | algoritmo | resultado | BFS | tempo (s) | itera\u00e7\u00f5es | invariante | e_invariante |\n|---|---|---|---|---|---|---|---|---|\n| 2 | segura | PDR | safe | safe | 2.65 | 6 | 12 | True |\n| 2 | segura | itp_mc | safe | safe | 0.60 | 3 (1,1) | 727 | True |\n| 2 | segura | Spacer | safe | safe | 0.12 |  | 11 | True |\n| 2 | regenera | PDR | unsafe | unsafe | 4.70 | 7 |  | \u2014 |\n| 2 | regenera | itp_mc | unsafe | unsafe | 0.59 | 6 (3,2) |  | \u2014 |\n| 2 | regenera | Spacer | unsafe | unsafe | 0.06 |  |  | \u2014 |\n| 3 | segura | PDR | safe | safe | 18.30 | 7 | 83 | True |\n| 3 | segura | itp_mc | safe | safe | 4.43 | 3 (1,1) | 10500 | True |\n| 3 | segura | Spacer | safe | safe | 0.23 |  | 17 | True |\n| 3 | regenera | PDR | unsafe | unsafe | 25.94 | 7 |  | \u2014 |\n| 3 | regenera | itp_mc | unsafe | unsafe | 1.51 | 6 (3,2) |  | \u2014 |\n| 3 | regenera | Spacer | unsafe | unsafe | 0.34 |  |  | \u2014 |\n",
           "mimetype": "text/plain"
         }
       ]
     },
     {
-      "id": "yCnT",
+      "id": "TXez",
       "code_hash": "36c4d4d86ca48cf469de34c91640dfa2",
       "outputs": [
         {
@@ -489,7 +489,7 @@
       "console": []
     },
     {
-      "id": "Ewui",
+      "id": "dNNg",
       "code_hash": "71b10a8d39a0fd3639f3114b2ba42857",
       "outputs": [
         {
@@ -502,7 +502,7 @@
       "console": []
     },
     {
-      "id": "Ovtn",
+      "id": "yCnT",
       "code_hash": "5106ea04d93fcb1dede6d321fcd6b70e",
       "outputs": [
         {
